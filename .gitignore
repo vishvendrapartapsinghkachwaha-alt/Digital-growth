@@ -1,0 +1,5 @@
+﻿cloudflared.exe
+download_git.ps1
+serve.ps1
+git/
+.agents/

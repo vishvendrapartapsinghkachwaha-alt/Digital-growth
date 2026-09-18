@@ -3,60 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital Growth | Modern Digital Marketing Agency</title>
+  <title>Digital Growth | Smarter Digital Marketing Agency for Scalable Growth</title>
   
-  <!-- Meta description for SEO -->
-  <meta name="description" content="Digital Growth businesses ko online customers tak pahunchne me help karti hai. SEO, Social Media, Google Ads aur Modern Web Design solutions." />
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Digital Growth | Smarter Digital Marketing Agency for Scalable Growth" />
+  <meta name="description" content="Digital Growth helps ambitious businesses capture qualified prospects, dominate organic search, and scale predictable revenue through strategy-driven digital marketing." />
+  <link rel="canonical" href="https://vishvendrapartalsinghkachwaha-alt.github.io/Digital-growth/" />
   
-  <!-- Google Fonts: Plus Jakarta Sans for clean, modern readability -->
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vishvendrapartalsinghkachwaha-alt.github.io/Digital-growth/" />
+  <meta property="og:title" content="Digital Growth | Smarter Digital Marketing Agency" />
+  <meta property="og:description" content="Stop bleeding ad spend on vanity metrics. Turn your digital channels into a measurable, high-ROI revenue engine." />
+  <meta property="og:image" content="https://vishvendrapartalsinghkachwaha-alt.github.io/Digital-growth/images/og-image.jpg" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://vishvendrapartalsinghkachwaha-alt.github.io/Digital-growth/" />
+  <meta property="twitter:title" content="Digital Growth | Smarter Digital Marketing Agency" />
+  <meta property="twitter:description" content="Strategy-first SEO, Google Ads, conversion web design, and full-funnel lead generation." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <!-- External CSS -->
+  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Digital Growth",
+    "url": "https://vishvendrapartalsinghkachwaha-alt.github.io/Digital-growth/",
+    "logo": "https://vishvendrapartalsinghkachwaha-alt.github.io/Digital-growth/images/logo.png",
+    "description": "Strategic digital marketing agency specializing in SEO, Google Ads, conversion-focused web design, and qualified lead generation.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New Delhi",
+      "addressCountry": "India"
+    },
+    "openingHours": "Mo-Sa 09:30-18:30",
+    "priceRange": "$$"
+  }
+  </script>
 </head>
 <body>
 
   <!-- ====================================================
-       1. NAVBAR SECTION (Navigation Bar)
-       Aap yahan logo, menu links aur button customize kar sakte hain
+       1. NAVIGATION BAR
   ==================================================== -->
   <header class="site-header" id="navbar">
     <div class="container nav-container">
       
-      <!-- Brand Logo & Demo Project Badge -->
-      <a href="#home" class="brand-logo" aria-label="Digital Growth Home">
-        <span class="logo-icon">
-          <!-- Rocket/Growth SVG Icon -->
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo" aria-label="Digital Growth Home">
+        <span class="logo-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
             <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
-            <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
-            <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
           </svg>
         </span>
         <span class="logo-text">Digital <span>Growth</span></span>
-        <span class="badge-demo">Demo Project</span>
       </a>
 
       <!-- Desktop Navigation Menu -->
-      <nav class="nav-menu" id="navMenu">
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
         <ul class="nav-links">
-          <li><a href="#home" class="nav-link active">Home</a></li>
-          <li><a href="#services" class="nav-link">Services</a></li>
-          <li><a href="#why-us" class="nav-link">Why Choose Us</a></li>
-          <li><a href="#about" class="nav-link">About Us</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          
+          <!-- Multi-level Services Dropdown -->
+          <li class="nav-item">
+            <a href="services.html" class="nav-link nav-link-dropdown" aria-haspopup="true" aria-expanded="false">
+              <span>Services</span>
+              <svg class="nav-link-dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </a>
+            <div class="nav-dropdown" role="menu">
+              <a href="services/seo.html" class="dropdown-link" role="menuitem">Search Engine Optimization (SEO)</a>
+              <a href="services/google-ads.html" class="dropdown-link" role="menuitem">Google Ads & PPC Marketing</a>
+              <a href="services/social-media-marketing.html" class="dropdown-link" role="menuitem">Social Media Marketing</a>
+              <a href="services/web-design.html" class="dropdown-link" role="menuitem">Website Design & Development</a>
+              <a href="services/lead-generation.html" class="dropdown-link" role="menuitem">Full-Funnel Lead Generation</a>
+              <a href="services/content-marketing.html" class="dropdown-link" role="menuitem">Content Marketing & Strategy</a>
+              <a href="services.html" class="dropdown-link" role="menuitem" style="border-top: 1px solid rgba(255,255,255,0.08); color: var(--cyan-400);">→ View All Services Overview</a>
+            </div>
+          </li>
+
+          <li class="nav-item"><a href="case-studies.html" class="nav-link">Case Studies</a></li>
+          <li class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
         
-        <!-- Free Consultation CTA Button -->
-        <div class="nav-cta-wrapper">
-          <a href="#contact" class="btn btn-accent btn-sm">Free Consultation</a>
+        <!-- Primary Action -->
+        <div class="nav-cta-box">
+          <a href="contact.html" class="btn btn-primary btn-sm">Get a Free Strategy Call</a>
         </div>
       </nav>
 
-      <!-- Mobile Hamburger Toggle Button -->
+      <!-- Mobile Hamburger Toggle -->
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
@@ -69,792 +119,761 @@
 
   <!-- ====================================================
        2. HERO SECTION
-       Main headline, supportive text, CTA buttons aur modern graphic
   ==================================================== -->
-  <section class="hero-section" id="home">
-    <div class="hero-bg-glow"></div>
-    <div class="container hero-container">
-      
-      <!-- Hero Left: Content -->
-      <div class="hero-content">
-        <div class="hero-tag">
-          <span class="pulse-dot"></span>
-          <span>#1 Growth Partner for Modern Brands</span>
+  <section class="hero-section" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        
+        <!-- Hero Content Column -->
+        <div class="hero-text-col">
+          <div class="section-badge">
+            <span class="badge-dot" style="width:7px; height:7px; background:#10b981; border-radius:50%; display:inline-block;"></span>
+            <span>Commercial Growth Architecture</span>
+          </div>
+
+          <h1 class="hero-headline">
+            Grow Your Business With <span class="highlight-cyan">Smarter Digital Marketing</span>
+          </h1>
+
+          <p class="hero-lead">
+            We help ambitious businesses build high-converting web experiences, dominate high-intent search, and generate qualified customer pipeline through strategy-driven digital marketing.
+          </p>
+
+          <!-- CTAs with Strategic Purpose -->
+          <div class="hero-cta-row">
+            <a href="contact.html" class="btn btn-primary btn-lg">
+              <span>Get a Free Strategy Call</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="services.html" class="btn btn-outline-light btn-lg">
+              <span>Explore Our Services</span>
+            </a>
+          </div>
+
+          <!-- Trust Proof Signals -->
+          <div class="hero-trust-bar">
+            <div class="trust-metric-block">
+              <span class="trust-metric-num">Strategy-First</span>
+              <span class="trust-metric-label">Zero Random Tactics</span>
+            </div>
+            <div class="trust-metric-block">
+              <span class="trust-metric-num">Full-Funnel</span>
+              <span class="trust-metric-label">Tracking & Attribution</span>
+            </div>
+            <div class="trust-metric-block">
+              <span class="trust-metric-num">100% Transparent</span>
+              <span class="trust-metric-label">Weekly ROI Reporting</span>
+            </div>
+          </div>
         </div>
 
-        <h1 class="hero-title">
-          Grow Your Business <span class="highlight-cyan">Online</span>
-        </h1>
+        <!-- Hero Strategic Dashboard Visual -->
+        <div class="hero-visual-col">
+          <div class="hero-visual-card">
+            <div class="dash-window-header">
+              <div class="dash-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="dash-title">Campaign Attribution & Pipeline Engine</span>
+            </div>
 
-        <p class="hero-subtitle">
-          We help businesses get more customers through smart digital marketing.
-          Data-driven campaigns, high-converting web experiences, and sustainable brand growth.
+            <div class="dash-stat-grid">
+              <div class="dash-stat-box">
+                <span class="dash-stat-label">Qualified Pipeline</span>
+                <div class="dash-stat-val">Verified <span class="dash-stat-badge">+164%</span></div>
+              </div>
+              <div class="dash-stat-box">
+                <span class="dash-stat-label">Cost Per Acquisition</span>
+                <div class="dash-stat-val">-38% <span class="dash-stat-badge">Optimized</span></div>
+              </div>
+            </div>
+
+            <!-- Visual Curve Graphic -->
+            <div class="chart-svg-container">
+              <svg viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:110px;">
+                <defs>
+                  <linearGradient id="heroGradient" x1="0" y1="0" x2="0" y2="110" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.4" />
+                    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <path d="M0,100 Q70,90 120,70 T220,45 T300,25 T360,8 L360,110 L0,110 Z" fill="url(#heroGradient)" />
+                <path d="M0,100 Q70,90 120,70 T220,45 T300,25 T360,8" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round" />
+                <circle cx="120" cy="70" r="4" fill="#ffffff" stroke="#0ea5e9" stroke-width="2.5" />
+                <circle cx="220" cy="45" r="4" fill="#ffffff" stroke="#0ea5e9" stroke-width="2.5" />
+                <circle cx="300" cy="25" r="4" fill="#ffffff" stroke="#0ea5e9" stroke-width="2.5" />
+                <circle cx="356" cy="10" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="2.5" />
+              </svg>
+            </div>
+
+            <!-- Channel Allocation -->
+            <div class="dash-channels-row">
+              <div class="channel-pill">
+                <span class="channel-pill-title">Google Search</span>
+                <span class="channel-pill-roi">High-Intent</span>
+              </div>
+              <div class="channel-pill">
+                <span class="channel-pill-title">Paid Social</span>
+                <span class="channel-pill-roi">Retargeting</span>
+              </div>
+              <div class="channel-pill">
+                <span class="channel-pill-title">Organic SEO</span>
+                <span class="channel-pill-roi">24/7 Asset</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       3. PROBLEM SECTION (Context: The Real Bottlenecks)
+  ==================================================== -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">The Reality</span>
+        <h2 class="section-title">Is Your Marketing Generating Revenue Or Just Burning Capital?</h2>
+        <p class="section-subtitle">
+          Most businesses do not have a traffic problem. They have a positioning, strategy, and conversion problem. Here are the fatal hurdles we solve.
         </p>
+      </div>
 
-        <!-- Action Buttons -->
-        <div class="hero-cta-group">
-          <a href="#contact" class="btn btn-accent">
-            <span>Get Free Consultation</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="problem-grid">
+        <!-- Problem 1 -->
+        <div class="problem-card">
+          <div class="problem-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+            </svg>
+          </div>
+          <h3>Invisible in Organic Search</h3>
+          <p>
+            Potential buyers are searching for your exact solutions right now, but your competitors occupy Page #1 while your website remains undiscovered.
+          </p>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="problem-card">
+          <div class="problem-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <h3>Bleeding Paid Ad Spend</h3>
+          <p>
+            Running Google or Meta ads without rigorous negative-keyword management, negative audience pruning, or conversion-aligned landing pages burns money fast.
+          </p>
+        </div>
+
+        <!-- Problem 3 -->
+        <div class="problem-card">
+          <div class="problem-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="19" y1="8" x2="19" y2="14"></line>
+              <line x1="22" y1="11" x2="16" y2="11"></line>
+            </svg>
+          </div>
+          <h3>Unqualified, Price-Shopping Leads</h3>
+          <p>
+            Your inbox gets inquiries, but they are low-budget tire-kickers who don't fit your core customer profile, draining your sales team's energy.
+          </p>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="problem-card">
+          <div class="problem-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <h3>Website That Acts as an Online Brochure</h3>
+          <p>
+            Visitors land, skim for 15 seconds, and leave without submitting a form or taking action because the user journey lacks clear conversion architecture.
+          </p>
+        </div>
+
+        <!-- Problem 5 -->
+        <div class="problem-card">
+          <div class="problem-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </div>
+          <h3>Erratic, Vanity-Metric Social Posts</h3>
+          <p>
+            Posting generic graphics without commercial intent produces empty likes, but zero booked consultations, phone calls, or qualified inbound sales.
+          </p>
+        </div>
+
+        <!-- Problem 6 -->
+        <div class="problem-card">
+          <div class="problem-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h3>Opaque Agency Reporting</h3>
+          <p>
+            Past agencies sent confusing 40-page PDF reports filled with technical jargon like "impressions" without answering: how much revenue did we generate?
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       4. SOLUTION SECTION (The Strategic Approach)
+  ==================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="solution-split">
+        <div>
+          <span class="section-badge">Our Solution</span>
+          <h2 class="section-title">The Strategy-First Growth Architecture</h2>
+          <p class="section-subtitle" style="text-align: left;">
+            We do not sell isolated marketing tactics. We build cohesive commercial growth engines where your search visibility, paid campaigns, web experience, and nurture funnels work together.
+          </p>
+
+          <div class="solution-checklist">
+            <div class="solution-check-item">
+              <div class="solution-check-icon">✓</div>
+              <div class="solution-check-text">
+                <strong>Strategy Before Tactical Execution</strong>
+                <span>We analyze your unit economics, customer lifetime value, and competitors before launching any campaign.</span>
+              </div>
+            </div>
+
+            <div class="solution-check-item">
+              <div class="solution-check-icon">✓</div>
+              <div class="solution-check-text">
+                <strong>Conversion Rate Optimization by Default</strong>
+                <span>Traffic without conversion is wasted capital. We optimize your forms, value propositions, and page speed first.</span>
+              </div>
+            </div>
+
+            <div class="solution-check-item">
+              <div class="solution-check-icon">✓</div>
+              <div class="solution-check-text">
+                <strong>Full Pipeline Attribution</strong>
+                <span>Know precisely which keyword, ad creative, and campaign generated your highest-value closed contracts.</span>
+              </div>
+            </div>
+
+            <div class="solution-check-item">
+              <div class="solution-check-icon">✓</div>
+              <div class="solution-check-text">
+                <strong>Direct Senior Strategist Access</strong>
+                <span>No junior account-coordinator gatekeepers. You collaborate directly with senior growth practitioners.</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 2.2rem;">
+            <a href="about.html" class="btn btn-secondary">Learn About Our Philosophy & Team →</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="about-experience-card" style="background: var(--navy-850); border: 1px solid var(--navy-border); border-radius: var(--radius-lg); padding: 2.75rem; color: #fff; box-shadow: var(--shadow-navy);">
+            <span style="color: var(--cyan-400); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:0.6rem;">Digital Growth Philosophy</span>
+            <h3 style="color:#fff; font-size:1.8rem; margin-bottom:1.2rem; line-height:1.3;">"Marketing without commercial strategy is simply gambling with business capital."</h3>
+            <p style="color: var(--text-white-dim); font-size:0.95rem; line-height:1.65; margin-bottom:1.8rem;">
+              Our job is not to deliver vanity clicks. Our job is to build defensible digital market share, lower your blended customer acquisition costs, and turn your online presence into your company's most reliable growth driver.
+            </p>
+            <div style="display:flex; gap:1.5rem; border-top:1px solid rgba(255,255,255,0.1); padding-top:1.5rem;">
+              <div>
+                <span style="font-size:1.4rem; font-weight:800; color:var(--accent-gold); display:block;">Full-Funnel</span>
+                <span style="font-size:0.8rem; color:var(--text-white-dim);">From Discovery to Close</span>
+              </div>
+              <div style="width:1px; background:rgba(255,255,255,0.1);"></div>
+              <div>
+                <span style="font-size:1.4rem; font-weight:800; color:var(--cyan-400); display:block;">Measurable</span>
+                <span style="font-size:0.8rem; color:var(--text-white-dim);">Revenue Focused KPIs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       5. SERVICES PREVIEW SECTION
+  ==================================================== -->
+  <section class="section section-alt" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Core Disciplines</span>
+        <h2 class="section-title">Specialized Marketing Services Engineered for Business Growth</h2>
+        <p class="section-subtitle">
+          Each service is designed to solve a specific commercial challenge in your pipeline.
+        </p>
+      </div>
+
+      <div class="services-grid-3">
+        <!-- Service 1: SEO -->
+        <div class="service-card-pro">
+          <div class="service-icon-header">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <path d="m11 8 3 3-2 2-2-2-3 3"></path>
+            </svg>
+          </div>
+          <h3>Search Engine Optimization</h3>
+          <p class="service-desc-lead">
+            Dominate high-intent search terms on Google. Build durable organic equity that drives steady inbound inquiries 24/7 without recurring ad fees.
+          </p>
+          <ul class="service-feature-bullets">
+            <li>Technical Architecture & Core Web Vitals</li>
+            <li>Commercial Intent Keyword Mapping</li>
+            <li>Authoritative Content & Backlink Strategy</li>
+          </ul>
+          <a href="services/seo.html" class="service-action-link">Explore SEO Services →</a>
+        </div>
+
+        <!-- Service 2: Google Ads -->
+        <div class="service-card-pro">
+          <div class="service-icon-header">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <circle cx="12" cy="12" r="6"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+          </div>
+          <h3>Google Ads & PPC Campaigns</h3>
+          <p class="service-desc-lead">
+            Capture active buyers at the exact moment of commercial intent. Eliminate wasted spend with tight negative keywords and conversion alignment.
+          </p>
+          <ul class="service-feature-bullets">
+            <li>Search, Shopping & Performance Max</li>
+            <li>Dedicated High-Converting Landing Pages</li>
+            <li>Advanced ROAS & CPA Optimization</li>
+          </ul>
+          <a href="services/google-ads.html" class="service-action-link">Explore Google Ads →</a>
+        </div>
+
+        <!-- Service 3: Social Media Marketing -->
+        <div class="service-card-pro">
+          <div class="service-icon-header">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </div>
+          <h3>Social Media Marketing</h3>
+          <p class="service-desc-lead">
+            Build authority and trust across Meta, Instagram, and LinkedIn with strategic editorial content paired with laser-targeted paid acquisition funnels.
+          </p>
+          <ul class="service-feature-bullets">
+            <li>Strategic Content Calendar & Thought Leadership</li>
+            <li>Paid Social Retargeting & Lead Forms</li>
+            <li>Community Growth & Engagement Management</li>
+          </ul>
+          <a href="services/social-media-marketing.html" class="service-action-link">Explore Social Media →</a>
+        </div>
+
+        <!-- Service 4: Web Design -->
+        <div class="service-card-pro">
+          <div class="service-icon-header">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <h3>Website Design & Development</h3>
+          <p class="service-desc-lead">
+            Transform your website from a passive brochure into an automated sales conversion engine built on speed, clarity, and psychological persuasion.
+          </p>
+          <ul class="service-feature-bullets">
+            <li>Conversion-First Information Architecture</li>
+            <li>Lightning-Fast Performance & Mobile UX</li>
+            <li>Clean Analytics & Form CRM Integration</li>
+          </ul>
+          <a href="services/web-design.html" class="service-action-link">Explore Web Design →</a>
+        </div>
+
+        <!-- Service 5: Lead Generation -->
+        <div class="service-card-pro">
+          <div class="service-icon-header">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <h3>Full-Funnel Lead Generation</h3>
+          <p class="service-desc-lead">
+            Turn cold strangers into warm, qualified sales appointments. We design multi-touch lead nurture funnels, lead magnets, and automated followup sequences.
+          </p>
+          <ul class="service-feature-bullets">
+            <li>Lead Magnet Ideation & Conversion Funnels</li>
+            <li>Progressive Form Qualification</li>
+            <li>Automated Email Lead Nurture Flows</li>
+          </ul>
+          <a href="services/lead-generation.html" class="service-action-link">Explore Lead Generation →</a>
+        </div>
+
+        <!-- Service 6: Content Marketing -->
+        <div class="service-card-pro">
+          <div class="service-icon-header">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <h3>Content Marketing & Strategy</h3>
+          <p class="service-desc-lead">
+            Educate your prospects, remove buying objections, and establish domain leadership with research-backed articles, playbooks, and strategic assets.
+          </p>
+          <ul class="service-feature-bullets">
+            <li>Buyer Persona Objection-Mapping</li>
+            <li>SEO Pillar Page Architecture</li>
+            <li>Educational Sales Enablement Content</li>
+          </ul>
+          <a href="services/content-marketing.html" class="service-action-link">Explore Content Marketing →</a>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 3.5rem;">
+        <a href="services.html" class="btn btn-secondary">View Complete Services Ecosystem & Matrix →</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       6. THE 6-STEP GROWTH PROTOCOL
+  ==================================================== -->
+  <section class="section section-deep">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">How We Deliver Results</span>
+        <h2 class="section-title">The 6-Step Digital Growth Protocol</h2>
+        <p class="section-subtitle">
+          Predictable business scale requires a rigorous, systematic process. Here is how we take clients from diagnostic to compounding growth.
+        </p>
+      </div>
+
+      <div class="protocol-grid">
+        <!-- Step 1 -->
+        <div class="protocol-step-card">
+          <div class="protocol-num-badge">01</div>
+          <h3>Discover</h3>
+          <p>We analyze your business model, customer lifetime value (LTV), margin structure, past campaign failures, and ideal client profiles.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="protocol-step-card">
+          <div class="protocol-num-badge">02</div>
+          <h3>Analyze</h3>
+          <p>Deep-dive forensic audit into your website tracking, technical SEO health, competitor positioning, and current conversion bottlenecks.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="protocol-step-card">
+          <div class="protocol-num-badge">03</div>
+          <h3>Strategize</h3>
+          <p>We architect your custom quarterly roadmap: high-intent keyword targets, paid acquisition channels, messaging angle, and offer structure.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="protocol-step-card">
+          <div class="protocol-num-badge">04</div>
+          <h3>Execute</h3>
+          <p>Rapid deployment of optimized landing pages, ad campaigns, technical fixes, tracking pixels, and conversion assets.</p>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="protocol-step-card">
+          <div class="protocol-num-badge">05</div>
+          <h3>Optimize</h3>
+          <p>Continuous A/B testing of headlines, ad copy, negative keywords, and audience segments to systematically reduce acquisition costs.</p>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="protocol-step-card">
+          <div class="protocol-num-badge">06</div>
+          <h3>Scale</h3>
+          <p>Once unit economics are verified and profitable, we systematically scale ad budgets and expand organic content clusters.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       7. CASE STUDIES TEASER SECTION
+  ==================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Proven Methodologies</span>
+        <h2 class="section-title">Strategic Case Studies & Systematic Results</h2>
+        <p class="section-subtitle">
+          We believe in complete transparency. We don't use fake logos or exaggerated statistics—we share structured problem-solving blueprints.
+        </p>
+      </div>
+
+      <div class="case-study-card">
+        <div class="case-study-header">
+          <div>
+            <div class="case-tag-row">
+              <span class="case-tag">B2B SaaS</span>
+              <span class="case-tag">Google Search & Landing Page CRO</span>
+            </div>
+            <h3 style="font-size: 1.5rem; margin-top: 0.6rem;">Scaling High-Intent Enterprise Demo Requests</h3>
+          </div>
+          <a href="case-studies.html" class="btn btn-outline-dark btn-sm">Read Full Case Study →</a>
+        </div>
+
+        <div class="case-grid-content">
+          <div class="case-narrative">
+            <h4>The Challenge:</h4>
+            <p>The client was spending heavily on Google Ads but 82% of budget went to informational keywords with zero purchasing intent. Cost per demo was unviable.</p>
+            
+            <h4>The Strategy:</h4>
+            <p>We restructured the account around high-intent commercial keywords, added over 400 negative terms, and redesigned the demo landing page around social proof and friction-free booking.</p>
+          </div>
+          <div class="case-metric-panel">
+            <div class="case-stat-item">
+              <div class="case-stat-number">-43%</div>
+              <div class="case-stat-caption">Reduction in Cost Per Qualified Demo</div>
+            </div>
+            <div class="case-stat-item">
+              <div class="case-stat-number">+165%</div>
+              <div class="case-stat-caption">Increase in Enterprise Pipeline Value</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="case-studies.html" class="btn btn-secondary">Explore All Verified Case Studies & Methodologies →</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       8. FAQ QUICK SECTION
+  ==================================================== -->
+  <section class="section section-alt">
+    <div class="container container-narrow">
+      <div class="section-header">
+        <span class="section-badge">Common Questions</span>
+        <h2 class="section-title">Answers to Essential Questions</h2>
+        <p class="section-subtitle">
+          Clear, straightforward answers without agency buzzwords.
+        </p>
+      </div>
+
+      <div class="faq-accordion-group">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>How does Digital Growth measure campaign performance?</span>
+            <svg class="faq-icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-body">
+              We measure performance primarily by qualified pipeline and revenue generated, not vanity metrics like raw impressions or unengaged clicks. Every client receives a custom live dashboard tracking Cost Per Acquisition (CPA), Return on Ad Spend (ROAS), organic keyword rankings, and lead quality.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>How long does Search Engine Optimization (SEO) take to produce results?</span>
+            <svg class="faq-icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-body">
+              Legitimate SEO typically shows noticeable organic movement within 90 to 120 days, with compounding pipeline growth occurring between months 6 and 12. Anyone promising overnight Page #1 rankings is using high-risk spam tactics that result in Google manual penalties.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>What type of businesses do you work best with?</span>
+            <svg class="faq-icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-body">
+              We partner best with B2B companies, professional service firms, healthcare providers, and high-ticket consumer brands that have an established product or service and are ready to invest in disciplined, data-driven scaling.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>Do we need to sign a long-term lock-in contract?</span>
+            <svg class="faq-icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-body">
+              No. We start with an initial 90-day sprint to establish benchmarks, rebuild tracking, and validate unit economics. After that, we operate on flexible monthly agreements. We believe in retaining clients through measurable performance, not legal hostage clauses.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="faq.html" class="btn btn-outline-dark btn-sm">Read All 10 Detailed FAQs →</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       9. FINAL STRATEGIC CONVERSION RIBBON
+  ==================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="conversion-ribbon">
+        <span class="section-badge" style="background:rgba(245,158,11,0.15); color:var(--accent-gold); border-color:rgba(245,158,11,0.3);">
+          Take The Next Step
+        </span>
+        <h2>Ready to Turn Your Digital Presence Into Predictable Revenue?</h2>
+        <p>
+          Book a 30-minute strategic discovery call. We will audit your current channels, identify hidden acquisition bottlenecks, and outline a realistic growth blueprint.
+        </p>
+        <div class="conversion-ribbon-actions">
+          <a href="contact.html" class="btn btn-primary btn-lg">
+            <span>Book Your Free Strategy Call</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
-          <a href="#services" class="btn btn-outline">
-            <span>Explore Services</span>
+          <a href="pricing.html" class="btn btn-outline-light btn-lg">
+            <span>View Transparent Engagement Models</span>
           </a>
         </div>
-
-        <!-- Trust Badges -->
-        <div class="hero-stats-row">
-          <div class="stat-mini">
-            <span class="stat-val">0</span>
-            <span class="stat-lbl">Brands Scaled</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-mini">
-            <span class="stat-val">0</span>
-            <span class="stat-lbl">Average ROI</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-mini">
-            <span class="stat-val">0</span>
-            <span class="stat-lbl">Satisfaction Rate</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hero Right: Interactive/Modern Marketing Graphic Card -->
-      <div class="hero-visual">
-        <div class="visual-card-wrapper">
-          
-          <!-- Main Visual Dashboard Card -->
-          <div class="dashboard-preview-card">
-            <div class="card-header-bar">
-              <div class="window-dots">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="window-title">Digital Marketing Growth Engine</span>
-            </div>
-
-            <div class="dashboard-body">
-              <!-- Metric Header -->
-              <div class="dash-stat-row">
-                <div>
-                  <span class="dash-label">Total Online Revenue</span>
-                  <div class="dash-metric">0 <span class="trend-up">+142%</span></div>
-                </div>
-                <div class="status-pill">Live Active</div>
-              </div>
-
-              <!-- Growth Chart Illustration (SVG) -->
-              <div class="chart-box">
-                <svg class="growth-chart-svg" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Gradient definition -->
-                  <defs>
-                    <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="140" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.45" />
-                      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.0" />
-                    </linearGradient>
-                  </defs>
-                  
-                  <!-- Area Fill -->
-                  <path d="M0,130 Q60,110 110,95 T200,60 T290,40 T360,10 L360,140 L0,140 Z" fill="url(#chartGlow)" />
-                  
-                  <!-- Line Curve -->
-                  <path d="M0,130 Q60,110 110,95 T200,60 T290,40 T360,10" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round" />
-                  
-                  <!-- Data Dots -->
-                  <circle cx="110" cy="95" r="4" fill="#ffffff" stroke="#0ea5e9" stroke-width="2.5" />
-                  <circle cx="200" cy="60" r="4" fill="#ffffff" stroke="#0ea5e9" stroke-width="2.5" />
-                  <circle cx="290" cy="40" r="4" fill="#ffffff" stroke="#0ea5e9" stroke-width="2.5" />
-                  <circle cx="355" cy="12" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="2.5" />
-                </svg>
-              </div>
-
-              <!-- Real-time Channel Pills -->
-              <div class="channels-grid">
-                <div class="channel-item">
-                  <span class="channel-dot google"></span>
-                  <span class="channel-name">Google Ads</span>
-                  <span class="channel-roi">0 ROI</span>
-                </div>
-                <div class="channel-item">
-                  <span class="channel-dot meta"></span>
-                  <span class="channel-name">Social Media</span>
-                  <span class="channel-roi">0 Clicks</span>
-                </div>
-                <div class="channel-item">
-                  <span class="channel-dot seo"></span>
-                  <span class="channel-name">Organic SEO</span>
-                  <span class="channel-roi">0 Rank</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Floating Badge 1: New Leads -->
-          <div class="floating-badge badge-top-right">
-            <div class="badge-icon-box orange">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <polyline points="16 11 18 13 22 9"/>
-              </svg>
-            </div>
-            <div>
-              <div class="badge-title">Qualified Leads</div>
-              <div class="badge-sub">+850 This Month</div>
-            </div>
-          </div>
-
-          <!-- Floating Badge 2: Growth Rating -->
-          <div class="floating-badge badge-bottom-left">
-            <div class="badge-icon-box cyan">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-              </svg>
-            </div>
-            <div>
-              <div class="badge-title">Client Rating</div>
-              <div class="badge-sub">4.9 / 5.0 (Verified)</div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ====================================================
-       3. SERVICES SECTION
-       4 Clean Cards: Social Media, Google Ads, SEO, Website Design
-  ==================================================== -->
-  <section class="section services-section" id="services">
-    <div class="container">
-      
-      <!-- Section Title & Subtitle -->
-      <div class="section-header">
-        <span class="section-badge">What We Do</span>
-        <h2 class="section-title">High-Impact Digital Marketing Services</h2>
-        <p class="section-subtitle">
-          Result-driven solutions engineered to increase your online visibility, customer inquiries, and sales.
-        </p>
-      </div>
-
-      <!-- Services Grid: 4 Cards -->
-      <div class="services-grid">
-
-        <!-- Service 1: Social Media Marketing -->
-        <div class="service-card" data-service="social-media">
-          <div class="service-icon-box">
-            <!-- Share / Social SVG -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="5" r="3"/>
-              <circle cx="6" cy="12" r="3"/>
-              <circle cx="18" cy="19" r="3"/>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-            </svg>
-          </div>
-          <h3 class="service-title">Social Media Marketing</h3>
-          <p class="service-desc">
-            Build an active brand presence on Instagram, Facebook, and LinkedIn with engaging creatives, reels, and laser-targeted ad campaigns.
-          </p>
-          <ul class="service-highlights">
-            <li>Targeted Audience Ads</li>
-            <li>Content & Creative Strategy</li>
-            <li>Community Engagement</li>
-          </ul>
-          <button class="btn-learn-more" onclick="openServiceModal('social')">
-            <span>Learn More</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-        </div>
-
-        <!-- Service 2: Google Ads -->
-        <div class="service-card" data-service="google-ads">
-          <div class="service-icon-box">
-            <!-- Target / Ads SVG -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <circle cx="12" cy="12" r="6"/>
-              <circle cx="12" cy="12" r="2"/>
-            </svg>
-          </div>
-          <h3 class="service-title">Google Ads (PPC)</h3>
-          <p class="service-desc">
-            Capture high-intent buyers searching for your exact services on Google Search, YouTube, and Display networks with maximum return on ad spend.
-          </p>
-          <ul class="service-highlights">
-            <li>Search & Shopping Campaigns</li>
-            <li>High Conversion Landing Pages</li>
-            <li>Zero Ad Spend Waste</li>
-          </ul>
-          <button class="btn-learn-more" onclick="openServiceModal('google')">
-            <span>Learn More</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-        </div>
-
-        <!-- Service 3: SEO -->
-        <div class="service-card" data-service="seo">
-          <div class="service-icon-box">
-            <!-- Trending Search SVG -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-              <path d="m11 8 3 3-2 2-2-2-3 3"/>
-            </svg>
-          </div>
-          <h3 class="service-title">SEO (Search Optimization)</h3>
-          <p class="service-desc">
-            Rank on Page #1 of Google for keywords your buyers search. Get steady 24/7 organic traffic without paying for every single click.
-          </p>
-          <ul class="service-highlights">
-            <li>Keyword & Competitor Analysis</li>
-            <li>On-Page & Technical SEO</li>
-            <li>Local SEO & Google Maps Ranking</li>
-          </ul>
-          <button class="btn-learn-more" onclick="openServiceModal('seo')">
-            <span>Learn More</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-        </div>
-
-        <!-- Service 4: Website Design -->
-        <div class="service-card" data-service="web-design">
-          <div class="service-icon-box">
-            <!-- Monitor / Layout SVG -->
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-              <line x1="8" y1="21" x2="16" y2="21"/>
-              <line x1="12" y1="17" x2="12" y2="21"/>
-            </svg>
-          </div>
-          <h3 class="service-title">Website Design</h3>
-          <p class="service-desc">
-            Fast, modern, mobile-friendly websites designed specifically to convert visitors into loyal paying customers with seamless user experience.
-          </p>
-          <ul class="service-highlights">
-            <li>Ultra-Fast Page Load Speeds</li>
-            <li>Mobile & Tablet Responsive</li>
-            <li>Conversion Focused UI/UX</li>
-          </ul>
-          <button class="btn-learn-more" onclick="openServiceModal('web')">
-            <span>Learn More</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-        </div>
-
       </div>
     </div>
   </section>
 
 
   <!-- ====================================================
-       4. WHY CHOOSE US SECTION
-       Creative Strategy, Result Focused, Expert Team, Affordable Plans
-  ==================================================== -->
-  <section class="section why-us-section" id="why-us">
-    <div class="container">
-      
-      <!-- Section Header -->
-      <div class="section-header">
-        <span class="section-badge">Why Digital Growth</span>
-        <h2 class="section-title">Built for Measurable Business Growth</h2>
-        <p class="section-subtitle">
-          We don't believe in vanity metrics like random impressions. We focus on real business revenue and real customers.
-        </p>
-      </div>
-
-      <!-- 4 Pillars Grid -->
-      <div class="why-us-grid">
-
-        <!-- Pillar 1: Creative Strategy -->
-        <div class="feature-card">
-          <div class="feature-icon-wrapper">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2v4"/>
-              <path d="m4.93 4.93 2.83 2.83"/>
-              <path d="M2 12h4"/>
-              <path d="m4.93 19.07 2.83-2.83"/>
-              <path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/>
-              <path d="M12 18v4"/>
-              <path d="m19.07 19.07-2.83-2.83"/>
-              <path d="M20 12h2"/>
-              <path d="m19.07 4.93-2.83 2.83"/>
-            </svg>
-          </div>
-          <h3 class="feature-title">Creative Strategy</h3>
-          <p class="feature-desc">
-            Unique, brand-aligned marketing campaigns designed to cut through market noise and resonate directly with your ideal target audience.
-          </p>
-        </div>
-
-        <!-- Pillar 2: Result Focused -->
-        <div class="feature-card">
-          <div class="feature-icon-wrapper">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"/>
-              <line x1="12" y1="20" x2="12" y2="4"/>
-              <line x1="6" y1="20" x2="6" y2="14"/>
-            </svg>
-          </div>
-          <h3 class="feature-title">Result Focused</h3>
-          <p class="feature-desc">
-            Every rupee you spend is tracked and optimized for maximum ROI, qualified leads, and measurable customer conversions.
-          </p>
-        </div>
-
-        <!-- Pillar 3: Expert Team -->
-        <div class="feature-card">
-          <div class="feature-icon-wrapper">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-            </svg>
-          </div>
-          <h3 class="feature-title">Expert Team</h3>
-          <p class="feature-desc">
-            Certified digital marketers, seasoned copywriters, and skilled web developers working directly as your dedicated growth arm.
-          </p>
-        </div>
-
-        <!-- Pillar 4: Affordable Plans -->
-        <div class="feature-card">
-          <div class="feature-icon-wrapper">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-            </svg>
-          </div>
-          <h3 class="feature-title">Affordable Plans</h3>
-          <p class="feature-desc">
-            Flexible, transparent pricing without hidden fees. Custom growth packages tailored to fit startups, local stores, and growing businesses.
-          </p>
-        </div>
-
-      </div>
-
-      <!-- Trust Ribbon / Process Step Strip -->
-      <div class="trust-ribbon">
-        <div class="ribbon-item">
-          <div class="ribbon-number">01</div>
-          <div class="ribbon-text">
-            <strong>Free Discovery</strong>
-            <span>Understand your business goals</span>
-          </div>
-        </div>
-        <div class="ribbon-arrow">→</div>
-        <div class="ribbon-item">
-          <div class="ribbon-number">02</div>
-          <div class="ribbon-text">
-            <strong>Custom Roadmap</strong>
-            <span>Tailored campaign strategy</span>
-          </div>
-        </div>
-        <div class="ribbon-arrow">→</div>
-        <div class="ribbon-item">
-          <div class="ribbon-number">03</div>
-          <div class="ribbon-text">
-            <strong>Execution & Scale</strong>
-            <span>Real leads, sales & growth</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ====================================================
-       5. ABOUT US SECTION
-       Agency Mission & Commitment text as requested
-  ==================================================== -->
-  <section class="section about-section" id="about">
-    <div class="container about-container">
-      
-      <!-- Left: Narrative & Values -->
-      <div class="about-content">
-        <span class="section-badge">About Digital Growth</span>
-        <h2 class="section-title">Your Dedicated Partner for Scalable Online Growth</h2>
-        
-        <!-- Requested exact core mission statement -->
-        <div class="about-highlight-box">
-          <p class="about-quote">
-            “Digital Growth businesses ko online customers tak pahunchne me help karti hai. Hum SEO, social media, Google Ads aur modern websites ke through business growth par focus karte hain.”
-          </p>
-        </div>
-
-        <p class="about-body">
-          Aaj ke digital era me sirf website hona kaafi nahi hai. Ek effective strategy ki zaroorat hoti hai jo aapke business ko sahi samay par sahi audience tak pahunchaye. Chahe aap ek local business ho ya ek fast-growing startup, hum aapke brand ko internet par establish aur dominate karne me guide karte hain.
-        </p>
-
-        <!-- Feature checklist -->
-        <div class="about-checklist">
-          <div class="check-item">
-            <span class="check-icon">✓</span>
-            <span>100% Transparent Weekly Reporting</span>
-          </div>
-          <div class="check-item">
-            <span class="check-icon">✓</span>
-            <span>Dedicated Campaign Manager for Every Client</span>
-          </div>
-          <div class="check-item">
-            <span class="check-icon">✓</span>
-            <span>Continuous A/B Testing & Conversion Optimization</span>
-          </div>
-        </div>
-
-        <div class="about-cta-row">
-          <a href="#contact" class="btn btn-accent">Work With Us</a>
-        </div>
-      </div>
-
-      <!-- Right: Modern Stats & Agency Presentation Card -->
-      <div class="about-card-side">
-        <div class="about-experience-card">
-          <div class="exp-badge">
-            <span class="exp-number">5+</span>
-            <span class="exp-text">Years of Digital Excellence</span>
-          </div>
-
-          <div class="exp-list">
-            <div class="exp-item">
-              <div class="exp-icon-dot"></div>
-              <div>
-                <strong>Over ₹50 Lakh+ Ad Spend Managed</strong>
-                <p>Generating verified positive ROI for our client partners.</p>
-              </div>
-            </div>
-            <div class="exp-item">
-              <div class="exp-icon-dot"></div>
-              <div>
-                <strong>Multi-Niche Expertise</strong>
-                <p>E-commerce, Healthcare, Real Estate, Local Services, and Ed-Tech.</p>
-              </div>
-            </div>
-            <div class="exp-item">
-              <div class="exp-icon-dot"></div>
-              <div>
-                <strong>End-to-End Execution</strong>
-                <p>From graphic design and copy to funnel development and tracking.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="demo-notice-tag">
-            <span class="info-dot">i</span> Demo Project created for demonstration purposes
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ====================================================
-       6. CONTACT SECTION
-       Form: Name, Email, Phone, Message + Send Message Button + Success Toast
-  ==================================================== -->
-  <section class="section contact-section" id="contact">
-    <div class="container">
-      
-      <div class="section-header">
-        <span class="section-badge">Let's Connect</span>
-        <h2 class="section-title">Ready to Grow Your Business?</h2>
-        <p class="section-subtitle">
-          Contact form fill karein aur payein ek customized digital marketing consultation bilkul free.
-        </p>
-      </div>
-
-      <div class="contact-wrapper">
-        
-        <!-- Contact Info Cards (Left) -->
-        <div class="contact-info-panel">
-          <div class="info-box-header">
-            <h3>Get in Touch</h3>
-            <p>Aap hume email, call ya WhatsApp ke jariye kabhi bhi contact kar sakte hain.</p>
-          </div>
-
-          <div class="contact-details-list">
-            
-            <div class="contact-info-card">
-              <div class="info-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                  <polyline points="22,6 12,13 2,6"/>
-                </svg>
-              </div>
-              <div>
-                <span class="info-title">Email Us</span>
-                <a href="mailto:hello@digitalgrowth.demo" class="info-val">hello@digitalgrowth.demo</a>
-              </div>
-            </div>
-
-            <div class="contact-info-card">
-              <div class="info-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                </svg>
-              </div>
-              <div>
-                <span class="info-title">Call or WhatsApp</span>
-                <a href="tel:+919876543210" class="info-val">+91 98765 43210</a>
-              </div>
-            </div>
-
-            <div class="contact-info-card">
-              <div class="info-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-              </div>
-              <div>
-                <span class="info-title">Office Location</span>
-                <span class="info-val">Connaught Place, New Delhi, India</span>
-              </div>
-            </div>
-
-            <div class="contact-info-card">
-              <div class="info-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"/>
-                  <polyline points="12 6 12 12 16 14"/>
-                </svg>
-              </div>
-              <div>
-                <span class="info-title">Working Hours</span>
-                <span class="info-val">Monday - Saturday: 9:30 AM - 6:30 PM</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Contact Form (Right) -->
-        <div class="contact-form-container">
-          
-          <!-- Success Message Banner (Hidden initially, shown after submit) -->
-          <div class="form-alert-success" id="formSuccessAlert" style="display: none;" role="alert">
-            <div class="alert-icon">✓</div>
-            <div>
-              <h4 id="successAlertTitle">Thank You for Contacting Us!</h4>
-              <p id="successAlertMsg">Aapka message receive ho gaya hai. Hamari team 24 ghante ke andar aapse contact karegi.</p>
-            </div>
-          </div>
-
-          <form id="contactForm" class="contact-form" novalidate>
-            
-            <!-- Name Field -->
-            <div class="form-group">
-              <label for="userName" class="form-label">Full Name <span class="required">*</span></label>
-              <input 
-                type="text" 
-                id="userName" 
-                name="name" 
-                class="form-control" 
-                placeholder="Apna pura naam likhein" 
-                required 
-              />
-              <span class="form-error" id="nameError">Kripya apna naam enter karein.</span>
-            </div>
-
-            <!-- Email Field -->
-            <div class="form-group">
-              <label for="userEmail" class="form-label">Email Address <span class="required">*</span></label>
-              <input 
-                type="email" 
-                id="userEmail" 
-                name="email" 
-                class="form-control" 
-                placeholder="example@yourbusiness.com" 
-                required 
-              />
-              <span class="form-error" id="emailError">Kripya valid email address enter karein.</span>
-            </div>
-
-            <!-- Phone Number Field -->
-            <div class="form-group">
-              <label for="userPhone" class="form-label">Phone Number <span class="required">*</span></label>
-              <input 
-                type="tel" 
-                id="userPhone" 
-                name="phone" 
-                class="form-control" 
-                placeholder="10 digit mobile number" 
-                required 
-              />
-              <span class="form-error" id="phoneError">Kripya valid 10-digit phone number enter karein.</span>
-            </div>
-
-            <!-- Message Field -->
-            <div class="form-group">
-              <label for="userMessage" class="form-label">Message <span class="required">*</span></label>
-              <textarea 
-                id="userMessage" 
-                name="message" 
-                rows="4" 
-                class="form-control" 
-                placeholder="Aapke business ke baare me ya required services ke baare me batayein..." 
-                required
-              ></textarea>
-              <span class="form-error" id="messageError">Kripya apna message likhein.</span>
-            </div>
-
-            <!-- Submit Button -->
-            <button type="submit" class="btn btn-accent btn-block" id="btnSubmit">
-              <span class="btn-text">Send Message</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="22" y1="2" x2="11" y2="13"></line>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-              </svg>
-            </button>
-            
-            <p class="form-privacy-note">
-              🔒 Aapki information 100% secure aur confidential rehti hai. Koi spam nahi.
-            </p>
-
-          </form>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ====================================================
-       7. FOOTER SECTION
-       Logo, Services links, Quick Links, Social Icons & Copyright
+       10. FOOTER
   ==================================================== -->
   <footer class="site-footer">
-    <div class="container footer-container">
-      
-      <!-- Footer Col 1: Brand & Tagline -->
-      <div class="footer-col footer-about">
-        <a href="#home" class="brand-logo footer-logo">
-          <span class="logo-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
-              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
-            </svg>
-          </span>
-          <span class="logo-text">Digital <span>Growth</span></span>
-        </a>
-        <p class="footer-desc">
-          Helping businesses scale online through results-driven digital marketing, high-ROI paid ads, and modern web design.
-        </p>
+    <div class="container">
+      <div class="footer-grid">
         
-        <!-- Social Media Icons -->
-        <div class="social-links-row" aria-label="Social media profiles">
-          <!-- Facebook -->
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-            </svg>
+        <!-- Col 1: Brand & Narrative -->
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <span class="logo-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+              </svg>
+            </span>
+            <span class="logo-text">Digital <span>Growth</span></span>
           </a>
-          <!-- Twitter / X -->
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Twitter X">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
-            </svg>
-          </a>
-          <!-- LinkedIn -->
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-              <rect x="2" y="9" width="4" height="12"/>
-              <circle cx="4" cy="4" r="2"/>
-            </svg>
-          </a>
-          <!-- Instagram -->
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-            </svg>
-          </a>
+          <p>
+            Strategy-driven digital marketing agency helping businesses scale qualified customer acquisition through high-performance SEO, Google Ads, and conversion web engineering.
+          </p>
+          <div class="social-strip" aria-label="Social profiles">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Twitter X">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Services -->
+        <div>
+          <h4 class="footer-heading">Services</h4>
+          <ul class="footer-links-list">
+            <li><a href="services/seo.html">Search Engine Optimization</a></li>
+            <li><a href="services/google-ads.html">Google Ads & PPC</a></li>
+            <li><a href="services/social-media-marketing.html">Social Media Marketing</a></li>
+            <li><a href="services/web-design.html">Website Design & CRO</a></li>
+            <li><a href="services/lead-generation.html">Full-Funnel Lead Generation</a></li>
+            <li><a href="services/content-marketing.html">Content Marketing</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Quick Links -->
+        <div>
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-links-list">
+            <li><a href="about.html">About Digital Growth</a></li>
+            <li><a href="case-studies.html">Case Studies & Work</a></li>
+            <li><a href="pricing.html">Pricing & Packages</a></li>
+            <li><a href="blog.html">Blog & Insights</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+            <li><a href="contact.html">Request Strategy Call</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact & Engagement -->
+        <div>
+          <h4 class="footer-heading">Direct Inquiries</h4>
+          <p style="font-size:0.9rem; margin-bottom:1rem; color:var(--text-white-dim);">
+            Ready to discuss your commercial growth objectives?
+          </p>
+          <a href="contact.html" class="btn btn-primary btn-sm" style="width: 100%; margin-bottom: 1rem;">Free Strategy Call</a>
+          <p style="font-size:0.82rem; color:var(--text-white-dim);">
+            📍 Connaught Place, New Delhi, India<br>
+            ✉️ contact@digitalgrowth.agency
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Legal & Copyright Bar -->
+      <div class="footer-legal-bar">
+        <div class="footer-legal-inner">
+          <div>
+            © 2026 Digital Growth. All rights reserved. Professional Digital Marketing Agency.
+          </div>
+          <nav class="footer-legal-nav" aria-label="Legal navigation">
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-conditions.html">Terms & Conditions</a>
+            <a href="cookie-policy.html">Cookie Policy</a>
+            <a href="sitemap.xml">Sitemap</a>
+          </nav>
         </div>
       </div>
 
-      <!-- Footer Col 2: Services Links -->
-      <div class="footer-col">
-        <h4 class="footer-heading">Services</h4>
-        <ul class="footer-nav">
-          <li><a href="#services">Social Media Marketing</a></li>
-          <li><a href="#services">Google Ads (PPC)</a></li>
-          <li><a href="#services">SEO & Ranking</a></li>
-          <li><a href="#services">Website Design</a></li>
-          <li><a href="#services">Lead Funnel Strategy</a></li>
-        </ul>
-      </div>
-
-      <!-- Footer Col 3: Quick Links -->
-      <div class="footer-col">
-        <h4 class="footer-heading">Quick Links</h4>
-        <ul class="footer-nav">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#why-us">Why Choose Us</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#contact">Free Consultation</a></li>
-        </ul>
-      </div>
-
-      <!-- Footer Col 4: Demo Info -->
-      <div class="footer-col">
-        <h4 class="footer-heading">Demo Project</h4>
-        <p class="footer-notice">
-          This is a modern demonstration portfolio website created for <strong>Digital Growth</strong> digital marketing agency.
-        </p>
-        <div class="demo-tag-footer">
-          <span>⚡ High-Performance Architecture</span>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Bottom Copyright Row -->
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <p>© 2026 Digital Growth. All rights reserved. (Demo Project)</p>
-        <p class="designer-credit">Designed & Developed with ❤️ for Modern Businesses</p>
-      </div>
     </div>
   </footer>
 
-
-  <!-- ====================================================
-       SERVICE MODAL (Popup for "Learn More" buttons)
-  ==================================================== -->
-  <div class="modal-overlay" id="serviceModal" aria-hidden="true">
-    <div class="modal-dialog">
-      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
-      
-      <div class="modal-header">
-        <span class="modal-badge">Service Details</span>
-        <h3 class="modal-title" id="modalTitle">Service Title</h3>
-      </div>
-      
-      <div class="modal-body" id="modalBody">
-        <!-- Content inserted dynamically via script.js -->
-      </div>
-      
-      <div class="modal-footer">
-        <a href="#contact" class="btn btn-accent btn-sm" id="modalActionBtn">Get Free Consultation</a>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- External JavaScript -->
+  <!-- Master JavaScript -->
   <script src="script.js"></script>
 
 </body>
