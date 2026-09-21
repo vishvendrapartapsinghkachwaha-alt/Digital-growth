@@ -1,6 +1,6 @@
-/**
+﻿/**
  * ==========================================================================
- * DIGITAL GROWTH - CLIENT-SIDE ENGINE
+ * DIGI SURU - CLIENT-SIDE ENGINE
  * File: script.js
  * Standard: ACTDF Framework Production Grade
  * Features: Mobile Drawer, Dropdown Navigation, FAQ Accordions,
