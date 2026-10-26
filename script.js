@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ==========================================================================
  * DIGI SURU - CLIENT-SIDE ENGINE
  * File: script.js
@@ -236,6 +236,153 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Remove invalid style on input
     strategyForm.querySelectorAll('input, select, textarea').forEach((el) => {
+      el.addEventListener('input', () => {
+        if (el.classList.contains('is-invalid')) {
+          el.classList.remove('is-invalid');
+        }
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     7. LANDING PAGE QUICK INQUIRY FORM & WHATSAPP FORWARDING
+     -------------------------------------------------------------------------- */
+  const quickForm = document.getElementById('landingQuickForm');
+  const quickFormSuccess = document.getElementById('landingFormSuccess');
+  const quickClientName = document.getElementById('landingClientName');
+  const quickWhatsAppBtn = document.getElementById('quickWhatsAppSubmitBtn');
+  const quickSuccessWhatsAppBtn = document.getElementById('landingSuccessWhatsAppBtn');
+
+  // Owner WhatsApp phone number (Country code 91 followed by number)
+  const WHATSAPP_PHONE = '919876543210';
+
+  if (quickForm) {
+    function validateQuickField(input, condition) {
+      if (!condition) {
+        input.classList.add('is-invalid');
+        return false;
+      } else {
+        input.classList.remove('is-invalid');
+        return true;
+      }
+    }
+
+    function getQuickFormData() {
+      const name = document.getElementById('quickName');
+      const phone = document.getElementById('quickPhone');
+      const email = document.getElementById('quickEmail');
+      const service = document.getElementById('quickService');
+      const goal = document.getElementById('quickGoal');
+      const message = document.getElementById('quickMessage');
+
+      let valid = true;
+      if (name) valid = validateQuickField(name, name.value.trim().length >= 2) && valid;
+      if (phone) {
+        const cleanPhone = phone.value.replace(/\D/g, '');
+        valid = validateQuickField(phone, cleanPhone.length >= 10) && valid;
+      }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (email) valid = validateQuickField(email, emailRegex.test(email.value.trim())) && valid;
+      if (service) valid = validateQuickField(service, service.value !== '') && valid;
+      if (message) valid = validateQuickField(message, message.value.trim().length >= 5) && valid;
+
+      return {
+        isValid: valid,
+        data: {
+          name: name ? name.value.trim() : '',
+          phone: phone ? phone.value.trim() : '',
+          email: email ? email.value.trim() : '',
+          service: service ? service.value : '',
+          goal: goal ? goal.value.trim() : '',
+          message: message ? message.value.trim() : '',
+          submittedAt: new Date().toLocaleString()
+        }
+      };
+    }
+
+    function saveLeadLocally(lead) {
+      try {
+        const existing = JSON.parse(localStorage.getItem('digiSuruLeads') || '[]');
+        existing.push(lead);
+        localStorage.setItem('digiSuruLeads', JSON.stringify(existing));
+      } catch (err) {
+        console.error('Local lead storage error:', err);
+      }
+    }
+
+    function constructWhatsAppUrl(lead) {
+      const text = `🔥 *New Website Inquiry (Digi Suru)*\n\n` +
+        `👤 *Name:* ${lead.name}\n` +
+        `📱 *Phone:* ${lead.phone}\n` +
+        `✉️ *Email:* ${lead.email}\n` +
+        `🎯 *Service:* ${lead.service}\n` +
+        (lead.goal ? `🌐 *Website/Brand:* ${lead.goal}\n` : '') +
+        `💬 *Message:* ${lead.message}\n` +
+        `🕒 *Submitted:* ${lead.submittedAt}`;
+      return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
+    }
+
+    // Standard Submit Callback Button
+    quickForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const check = getQuickFormData();
+      if (!check.isValid) return;
+
+      const submitBtn = document.getElementById('quickSubmitBtn');
+      const originalText = submitBtn ? submitBtn.innerHTML : 'Submit';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Submitting Inquiry...</span>';
+      }
+
+      setTimeout(() => {
+        saveLeadLocally(check.data);
+
+        if (quickClientName) {
+          quickClientName.textContent = check.data.name;
+        }
+        if (quickSuccessWhatsAppBtn) {
+          quickSuccessWhatsAppBtn.href = constructWhatsAppUrl(check.data);
+        }
+        if (quickFormSuccess) {
+          quickFormSuccess.style.display = 'flex';
+          quickFormSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        quickForm.reset();
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        }
+      }, 500);
+    });
+
+    // Direct WhatsApp Submit Button
+    if (quickWhatsAppBtn) {
+      quickWhatsAppBtn.addEventListener('click', () => {
+        const check = getQuickFormData();
+        if (!check.isValid) return;
+
+        saveLeadLocally(check.data);
+        const waUrl = constructWhatsAppUrl(check.data);
+        window.open(waUrl, '_blank');
+
+        if (quickClientName) {
+          quickClientName.textContent = check.data.name;
+        }
+        if (quickSuccessWhatsAppBtn) {
+          quickSuccessWhatsAppBtn.href = waUrl;
+        }
+        if (quickFormSuccess) {
+          quickFormSuccess.style.display = 'flex';
+          quickFormSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        quickForm.reset();
+      });
+    }
+
+    // Input error reset
+    quickForm.querySelectorAll('input, select, textarea').forEach((el) => {
       el.addEventListener('input', () => {
         if (el.classList.contains('is-invalid')) {
           el.classList.remove('is-invalid');
