@@ -150,6 +150,35 @@ document.addEventListener('DOMContentLoaded', () => {
   /* --------------------------------------------------------------------------
      6. STRATEGY CALL / CONTACT FORM VALIDATION & CRO LOGIC
      -------------------------------------------------------------------------- */
+  const WHATSAPP_PHONE = '919876543210';
+
+  function saveLeadLocally(lead) {
+    try {
+      if (!lead.id) {
+        lead.id = 'lead_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+      }
+      const existing = JSON.parse(localStorage.getItem('digiSuruLeads') || '[]');
+      existing.unshift(lead); // Prepend so newest appears first
+      localStorage.setItem('digiSuruLeads', JSON.stringify(existing));
+    } catch (err) {
+      console.error('Local lead storage error:', err);
+    }
+  }
+
+  function constructWhatsAppUrl(lead) {
+    const text = `🔥 *New Website Inquiry (Digi Suru)*\n\n` +
+      `👤 *Name:* ${lead.name}\n` +
+      `📱 *Phone:* ${lead.phone}\n` +
+      `✉️ *Email:* ${lead.email}\n` +
+      `🎯 *Service:* ${lead.service}\n` +
+      (lead.businessName ? `🏢 *Company:* ${lead.businessName}\n` : '') +
+      (lead.goal ? `🌐 *Website/Brand:* ${lead.goal}\n` : '') +
+      (lead.budget ? `💰 *Budget:* ${lead.budget}\n` : '') +
+      `💬 *Message:* ${lead.message}\n` +
+      `🕒 *Submitted:* ${lead.submittedAt}`;
+    return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
+  }
+
   const strategyForm = document.getElementById('strategyCallForm');
   const formSuccess = document.getElementById('strategyFormSuccess');
   const successNameGreeting = document.getElementById('successClientName');
@@ -168,6 +197,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const service = document.getElementById('serviceRequired');
       const budget = document.getElementById('budgetRange');
       const message = document.getElementById('projectMessage');
+      const website = document.getElementById('websiteUrl');
+      const businessGoal = document.getElementById('businessGoal');
 
       // Helper function for error styling
       function validateInput(input, condition) {
@@ -214,6 +245,23 @@ document.addEventListener('DOMContentLoaded', () => {
           submitBtn.innerHTML = `<span>Processing Request...</span>`;
         }
 
+        // Save Lead to Owner Inquiries Hub
+        const strategyLead = {
+          id: 'lead_' + Date.now(),
+          source: 'Contact Page (Strategy Call)',
+          name: name ? name.value.trim() : '',
+          businessName: businessName ? businessName.value.trim() : '',
+          email: email ? email.value.trim() : '',
+          phone: phone ? phone.value.trim() : '',
+          website: website ? website.value.trim() : '',
+          service: service && service.selectedIndex >= 0 ? service.options[service.selectedIndex].text : '',
+          goal: businessGoal && businessGoal.selectedIndex >= 0 ? businessGoal.options[businessGoal.selectedIndex].text : '',
+          budget: budget && budget.selectedIndex >= 0 ? budget.options[budget.selectedIndex].text : '',
+          message: message ? message.value.trim() : '',
+          submittedAt: new Date().toLocaleString()
+        };
+        saveLeadLocally(strategyLead);
+
         // Simulate secure API transmission
         setTimeout(() => {
           if (formSuccess) {
@@ -253,9 +301,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const quickWhatsAppBtn = document.getElementById('quickWhatsAppSubmitBtn');
   const quickSuccessWhatsAppBtn = document.getElementById('landingSuccessWhatsAppBtn');
 
-  // Owner WhatsApp phone number (Country code 91 followed by number)
-  const WHATSAPP_PHONE = '919876543210';
-
   if (quickForm) {
     function validateQuickField(input, condition) {
       if (!condition) {
@@ -289,37 +334,17 @@ document.addEventListener('DOMContentLoaded', () => {
       return {
         isValid: valid,
         data: {
+          id: 'lead_' + Date.now(),
+          source: 'Landing Page (Quick Inquiry)',
           name: name ? name.value.trim() : '',
           phone: phone ? phone.value.trim() : '',
           email: email ? email.value.trim() : '',
-          service: service ? service.value : '',
+          service: service && service.selectedIndex >= 0 ? service.options[service.selectedIndex].text : (service ? service.value : ''),
           goal: goal ? goal.value.trim() : '',
           message: message ? message.value.trim() : '',
           submittedAt: new Date().toLocaleString()
         }
       };
-    }
-
-    function saveLeadLocally(lead) {
-      try {
-        const existing = JSON.parse(localStorage.getItem('digiSuruLeads') || '[]');
-        existing.push(lead);
-        localStorage.setItem('digiSuruLeads', JSON.stringify(existing));
-      } catch (err) {
-        console.error('Local lead storage error:', err);
-      }
-    }
-
-    function constructWhatsAppUrl(lead) {
-      const text = `🔥 *New Website Inquiry (Digi Suru)*\n\n` +
-        `👤 *Name:* ${lead.name}\n` +
-        `📱 *Phone:* ${lead.phone}\n` +
-        `✉️ *Email:* ${lead.email}\n` +
-        `🎯 *Service:* ${lead.service}\n` +
-        (lead.goal ? `🌐 *Website/Brand:* ${lead.goal}\n` : '') +
-        `💬 *Message:* ${lead.message}\n` +
-        `🕒 *Submitted:* ${lead.submittedAt}`;
-      return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
     }
 
     // Standard Submit Callback Button
