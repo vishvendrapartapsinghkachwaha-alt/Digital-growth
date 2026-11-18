@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /admin.html
 Disallow: /secret.html
+Disallow: /seo-panel.html
 Allow: /
 
 Sitemap: https://vishvendrapartapsinghkachwaha-alt.github.io/Digital-growth/sitemap.xml

@@ -416,4 +416,62 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* --------------------------------------------------------------------------
+     8. SEO PANEL DYNAMIC META TAG APPLIER (Safe Override)
+     -------------------------------------------------------------------------- */
+  try {
+    const seoConfigRaw = localStorage.getItem('digiSuruSeoConfig');
+    if (seoConfigRaw) {
+      const seoMap = JSON.parse(seoConfigRaw);
+      const pathNorm = window.location.pathname.replace(/\\/g, '/').toLowerCase();
+      let matchedKey = null;
+
+      Object.keys(seoMap).forEach((key) => {
+        const lowerKey = key.toLowerCase();
+        if (
+          pathNorm.endsWith('/' + lowerKey) ||
+          (lowerKey === 'index.html' && (pathNorm === '/' || pathNorm.endsWith('/digital-growth/')))
+        ) {
+          matchedKey = key;
+        }
+      });
+
+      if (matchedKey && seoMap[matchedKey]) {
+        const cfg = seoMap[matchedKey];
+        if (cfg.title) document.title = cfg.title;
+
+        const upsertMeta = (name, content, isProp) => {
+          if (!content) return;
+          const attr = isProp ? 'property' : 'name';
+          let el = document.querySelector(`meta[${attr}="${name}"]`);
+          if (!el) {
+            el = document.createElement('meta');
+            el.setAttribute(attr, name);
+            document.head.appendChild(el);
+          }
+          el.setAttribute('content', content);
+        };
+
+        upsertMeta('description', cfg.description, false);
+        const allKw = [cfg.focusKeyword, cfg.secondaryKeywords].filter(Boolean).join(', ');
+        upsertMeta('keywords', allKw, false);
+        upsertMeta('robots', cfg.robots, false);
+        upsertMeta('og:title', cfg.title, true);
+        upsertMeta('og:description', cfg.description, true);
+
+        if (cfg.canonical) {
+          let linkEl = document.querySelector('link[rel="canonical"]');
+          if (!linkEl) {
+            linkEl = document.createElement('link');
+            linkEl.setAttribute('rel', 'canonical');
+            document.head.appendChild(linkEl);
+          }
+          linkEl.setAttribute('href', cfg.canonical);
+        }
+      }
+    }
+  } catch (err) {
+    console.error('SEO config apply skipped:', err);
+  }
+
 });

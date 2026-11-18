@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>Digi Suru | Master SEO Panel & Search Optimizer</title>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TPZTNQSD');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '929972999979306');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=929972999979306&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <!-- Fonts & Core Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root {
+      --seo-bg: #040814;
+      --seo-card: #0b132b;
+      --seo-card-hover: #111d40;
+      --seo-surface: rgba(4, 8, 20, 0.72);
+      --seo-border: rgba(255, 255, 255, 0.09);
+      --seo-text: #f8fafc;
+      --seo-muted: #94a3b8;
+      --seo-accent: #0ea5e9;
+      --seo-accent-light: #38bdf8;
+      --seo-gold: #f59e0b;
+      --seo-success: #10b981;
+      --seo-warning: #f59e0b;
+      --seo-danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--seo-bg);
+      color: var(--seo-text);
+      font-family: var(--font-family);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------------- LOCK SCREEN ---------------- */
+    #lockScreen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+      background: radial-gradient(circle at top center, rgba(14, 165, 233, 0.16) 0%, rgba(4, 8, 20, 0.98) 70%);
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(11, 19, 43, 0.88);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(14, 165, 233, 0.15);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .lock-icon-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.4rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(16, 185, 129, 0.2));
+      border: 1px solid rgba(14, 165, 233, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--seo-accent-light);
+    }
+
+    .lock-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #ffffff 40%, var(--seo-accent-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lock-subtitle {
+      font-size: 0.88rem;
+      color: var(--seo-muted);
+      margin-bottom: 1.8rem;
+      line-height: 1.5;
+    }
+
+    .pin-input-group {
+      position: relative;
+      margin-bottom: 1.2rem;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 0.95rem 3rem 0.95rem 1.25rem;
+      font-size: 1.2rem;
+      letter-spacing: 0.2em;
+      text-align: center;
+      background: var(--seo-surface);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+    }
+
+    .pin-input:focus {
+      border-color: var(--seo-accent);
+      box-shadow: 0 0 16px rgba(14, 165, 233, 0.35);
+    }
+
+    .pin-input.error {
+      border-color: var(--seo-danger) !important;
+      animation: shake 0.35s ease;
+    }
+
+    .pin-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--seo-muted);
+      cursor: pointer;
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 0.95rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--seo-accent), #0284c7);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .lock-error-msg {
+      display: none;
+      color: #fca5a5;
+      font-size: 0.85rem;
+      margin-top: 0.85rem;
+      font-weight: 600;
+    }
+
+    .lock-badge {
+      display: inline-block;
+      margin-top: 1.6rem;
+      padding: 0.35rem 0.85rem;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    /* ---------------- DASHBOARD LAYOUT ---------------- */
+    #seoPanelView {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .portal-nav {
+      background: rgba(6, 11, 25, 0.95);
+      border-bottom: 1px solid var(--seo-border);
+      padding: 0.9rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .portal-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .portal-logo-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .portal-logo-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.22rem 0.65rem;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.18));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #4ade80;
+      border-radius: 9999px;
+      letter-spacing: 0.05em;
+    }
+
+    .portal-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .portal-nav-btn {
+      padding: 0.5rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--seo-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--seo-text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .portal-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .portal-nav-btn.active-link {
+      background: rgba(14, 165, 233, 0.18);
+      border-color: rgba(14, 165, 233, 0.45);
+      color: var(--seo-accent-light);
+    }
+
+    .portal-nav-btn.danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .portal-main {
+      padding: 1.75rem 2rem 3rem;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* ---------------- METRICS GRID ---------------- */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .metric-card {
+      background: var(--seo-card);
+      border: 1px solid var(--seo-border);
+      border-radius: 12px;
+      padding: 1.3rem;
+      transition: all 0.2s ease;
+    }
+
+    .metric-card:hover {
+      border-color: rgba(14, 165, 233, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--seo-muted);
+    }
+
+    .metric-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .metric-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .metric-sub {
+      font-size: 0.78rem;
+      color: var(--seo-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* ---------------- TABS ---------------- */
+    .seo-tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--seo-border);
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+
+    .seo-tab-btn {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--seo-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+    }
+
+    .seo-tab-btn:hover {
+      color: #fff;
+    }
+
+    .seo-tab-btn.active {
+      color: var(--seo-accent-light);
+      border-bottom-color: var(--seo-accent);
+      background: rgba(14, 165, 233, 0.08);
+      border-radius: 8px 8px 0 0;
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* ---------------- PANEL BOXES & TOOLBARS ---------------- */
+    .panel-box {
+      background: var(--seo-card);
+      border: 1px solid var(--seo-border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-header {
+      padding: 1.15rem 1.4rem;
+      background: rgba(6, 11, 25, 0.65);
+      border-bottom: 1px solid var(--seo-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel-body {
+      padding: 1.4rem;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .seo-input, .seo-select, .seo-textarea {
+      background: var(--seo-surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      color: #fff;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .seo-input:focus, .seo-select:focus, .seo-textarea:focus {
+      border-color: var(--seo-accent);
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+    }
+
+    .seo-select option {
+      background: #0b132b;
+      color: #fff;
+    }
+
+    .btn-primary {
+      padding: 0.58rem 1.05rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, var(--seo-accent), #0284c7);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+    }
+
+    .btn-success {
+      padding: 0.58rem 1.05rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-secondary {
+      padding: 0.55rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--seo-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--seo-text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ---------------- TABLES ---------------- */
+    .table-wrap {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    .seo-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    .seo-table th {
+      padding: 0.85rem 1.1rem;
+      background: rgba(4, 8, 20, 0.5);
+      color: var(--seo-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--seo-border);
+      white-space: nowrap;
+    }
+
+    .seo-table td {
+      padding: 1rem 1.1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: top;
+    }
+
+    .seo-table tr:hover td {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
+    }
+
+    .score-good { background: rgba(16, 185, 129, 0.16); color: #4ade80; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .score-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .score-bad  { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    .len-chip {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      margin-top: 0.25rem;
+    }
+
+    .page-slug {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--seo-accent-light);
+      display: block;
+      margin-top: 0.18rem;
+    }
+
+    .issue-tag {
+      display: inline-block;
+      font-size: 0.71rem;
+      padding: 0.16rem 0.45rem;
+      border-radius: 5px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+      margin: 0.15rem 0.2rem 0 0;
+    }
+
+    .issue-tag.ok {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+
+    /* ---------------- SERP EDITOR GRID ---------------- */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .editor-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-field {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .char-counter {
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-top: 0.35rem;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 50%;
+      transition: width 0.2s, background 0.2s;
+    }
+
+    /* Google SERP Simulator Box */
+    .serp-card {
+      background: #ffffff;
+      color: #202124;
+      border-radius: 12px;
+      padding: 1.35rem;
+      font-family: Arial, sans-serif;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+      margin-bottom: 1.25rem;
+    }
+
+    .serp-card.mobile-mode {
+      max-width: 375px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .serp-site-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .serp-favicon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #060b19;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.72rem;
+    }
+
+    .serp-site-name {
+      font-size: 0.84rem;
+      color: #202124;
+      line-height: 1.2;
+    }
+
+    .serp-url {
+      font-size: 0.74rem;
+      color: #4d5156;
+      word-break: break-all;
+    }
+
+    .serp-title {
+      font-size: 1.2rem;
+      color: #1a0dab;
+      font-weight: 400;
+      line-height: 1.3;
+      margin: 0.25rem 0 0.35rem;
+    }
+
+    .serp-desc {
+      font-size: 0.86rem;
+      color: #4d5156;
+      line-height: 1.5;
+    }
+
+    /* OG Social Card Preview */
+    .og-card {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .og-banner {
+      height: 115px;
+      background: linear-gradient(135deg, #060b19, #0ea5e9 140%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .og-content {
+      padding: 0.9rem 1rem;
+      background: #0f172a;
+    }
+
+    .og-domain {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--seo-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .og-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0.25rem 0;
+    }
+
+    .og-desc {
+      font-size: 0.78rem;
+      color: var(--seo-muted);
+      line-height: 1.4;
+    }
+
+    /* SEO Checklist */
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 0.45rem;
+      font-size: 0.82rem;
+    }
+
+    /* Code Output Box */
+    .code-box {
+      background: #020617;
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      border-radius: 10px;
+      padding: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #bae6fd;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      max-height: 360px;
+    }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--seo-border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      text-decoration: none;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+
+    .tool-card:hover {
+      background: var(--seo-card-hover);
+      border-color: rgba(14, 165, 233, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #065f46;
+      border: 1px solid #10b981;
+      color: #ecfdf5;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    @media (max-width: 768px) {
+      .portal-nav { padding: 0.85rem 1rem; }
+      .portal-main { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TPZTNQSD"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- ==========================================================================
+       1. PRIVATE OWNER PIN LOCK SCREEN
+       ========================================================================== -->
+  <section id="lockScreen" aria-label="SEO Panel Owner Login">
+    <div class="lock-box">
+      <div class="lock-icon-wrap">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <h1 class="lock-title">Digi Suru SEO Panel</h1>
+      <p class="lock-subtitle">Private Search Engine Optimization & Meta Tag Control Center. Enter your Owner PIN to continue.</p>
+
+      <form onsubmit="handlePinSubmit(event)">
+        <div class="pin-input-group">
+          <input type="password" id="seoPinInput" class="pin-input" placeholder="••••" maxlength="20" autocomplete="current-password" autofocus required />
+          <button type="button" class="pin-toggle-btn" onclick="togglePinVisibility()" title="Show / Hide PIN">👁️</button>
+        </div>
+        <button type="submit" class="lock-btn">🔓 Unlock SEO Panel</button>
+        <div id="pinErrorMsg" class="lock-error-msg">❌ Incorrect PIN. Please try again.</div>
+      </form>
+
+      <div class="lock-badge">🔒 Default Owner PIN: 2026 (Synced with Admin Portal)</div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       2. UNLOCKED MASTER SEO PANEL
+       ========================================================================== -->
+  <div id="seoPanelView">
+
+    <!-- Top Navigation -->
+    <header class="portal-nav">
+      <div class="portal-brand">
+        <a href="index.html" class="portal-logo-text">DIGI SURU</a>
+        <span class="portal-logo-badge">📈 Master SEO Panel</span>
+      </div>
+
+      <div class="portal-nav-actions">
+        <a href="admin.html" class="portal-nav-btn">📊 Leads Dashboard</a>
+        <a href="seo-panel.html" class="portal-nav-btn active-link">📈 SEO Panel</a>
+        <a href="index.html" target="_blank" class="portal-nav-btn">🌐 Live Website</a>
+        <button class="portal-nav-btn" onclick="exportSeoAuditCSV()">📥 Export SEO Report</button>
+        <button class="portal-nav-btn danger" onclick="lockPortal()">🔒 Lock</button>
+      </div>
+    </header>
+
+    <main class="portal-main">
+
+      <!-- Top SEO Health Metrics -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Overall SEO Health</span>
+            <div class="metric-icon" style="background: rgba(16, 185, 129, 0.14); color: #4ade80;">🏆</div>
+          </div>
+          <div class="metric-value" id="metricOverallScore" style="color: #4ade80;">--%</div>
+          <div class="metric-sub">Average on-page score across all 17 pages</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Indexable Pages</span>
+            <div class="metric-icon" style="background: rgba(14, 165, 233, 0.14); color: #38bdf8;">📄</div>
+          </div>
+          <div class="metric-value" id="metricIndexedCount">17 / 17</div>
+          <div class="metric-sub">3 private owner pages safely hidden</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Optimization Warnings</span>
+            <div class="metric-icon" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24;">⚠️</div>
+          </div>
+          <div class="metric-value" id="metricWarningsCount" style="color: #fbbf24;">0</div>
+          <div class="metric-sub">Titles > 60 or Descriptions > 160 chars</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Tracked Keywords</span>
+            <div class="metric-icon" style="background: rgba(168, 85, 247, 0.14); color: #c084fc;">🎯</div>
+          </div>
+          <div class="metric-value" id="metricKeywordCount">0</div>
+          <div class="metric-sub">High-intent target terms mapped</div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="seo-tabs" role="tablist">
+        <button class="seo-tab-btn active" onclick="switchTab('audit', this)">📋 All Pages SEO Audit (17)</button>
+        <button class="seo-tab-btn" onclick="switchTab('editor', this)">🔍 Meta Editor & Google Preview</button>
+        <button class="seo-tab-btn" onclick="switchTab('keywords', this)">🎯 Keyword Planner & Tracker</button>
+        <button class="seo-tab-btn" onclick="switchTab('schema', this)">🧬 Schema (JSON-LD) Builder</button>
+        <button class="seo-tab-btn" onclick="switchTab('technical', this)">🗺️ Sitemap, Robots & Tools</button>
+      </div>
+
+      <!-- ======================================================================
+           TAB 1: ALL PAGES SEO AUDIT
+           ====================================================================== -->
+      <section id="tab-audit" class="tab-pane active">
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title">Website Pages On-Page SEO Audit</h2>
+            <div class="toolbar-group">
+              <input type="text" id="auditSearch" class="seo-input" placeholder="🔍 Filter page or title..." oninput="renderAuditTable()" style="min-width: 210px;" />
+              <select id="auditFilter" class="seo-select" onchange="renderAuditTable()">
+                <option value="all">All Pages</option>
+                <option value="issues">Needs Improvement (&lt; 90)</option>
+                <option value="perfect">Optimized (90+)</option>
+              </select>
+              <button class="btn-secondary" onclick="runLiveSiteScan()" title="Live crawl your pages when hosted online">⚡ Live Scan Pages</button>
+              <button class="btn-secondary" onclick="resetAllSeoToDefaults()">↩️ Reset Defaults</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="seo-table">
+              <thead>
+                <tr>
+                  <th>Page & Path</th>
+                  <th>SEO Score</th>
+                  <th>Meta Title</th>
+                  <th>Meta Description</th>
+                  <th>Focus Keyword & Issues</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           TAB 2: META TAG EDITOR & LIVE GOOGLE SERP PREVIEW
+           ====================================================================== -->
+      <section id="tab-editor" class="tab-pane">
+        <div class="panel-box">
+          <div class="panel-header">
+            <div class="toolbar-group">
+              <label for="editorPageSelect" style="font-size:0.84rem; font-weight:700; color:#cbd5e1;">Select Page to Edit:</label>
+              <select id="editorPageSelect" class="seo-select" onchange="loadPageIntoEditor(this.value)" style="min-width: 270px;"></select>
+            </div>
+            <div class="toolbar-group">
+              <button class="btn-secondary" onclick="autoOptimizeCurrentPage()" title="Automatically trim to Google ideal length">✨ Auto-Fix Length</button>
+              <button class="btn-success" onclick="saveCurrentPageSeo()">💾 Save SEO Changes</button>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div class="editor-grid">
+
+              <!-- Left: Form Inputs -->
+              <div>
+                <div class="form-field">
+                  <div class="form-field-head">
+                    <label for="editTitle">Meta Title (Ideal: 35–60 characters)</label>
+                    <span class="char-counter" id="titleCharCount">0 / 60</span>
+                  </div>
+                  <input type="text" id="editTitle" class="seo-input" style="width:100%;" oninput="updateLivePreview()" />
+                  <div class="meter-track"><div class="meter-fill" id="titleMeter"></div></div>
+                </div>
+
+                <div class="form-field">
+                  <div class="form-field-head">
+                    <label for="editDesc">Meta Description (Ideal: 120–160 characters)</label>
+                    <span class="char-counter" id="descCharCount">0 / 160</span>
+                  </div>
+                  <textarea id="editDesc" rows="3" class="seo-textarea" style="width:100%; resize:vertical;" oninput="updateLivePreview()"></textarea>
+                  <div class="meter-track"><div class="meter-fill" id="descMeter"></div></div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                  <div class="form-field">
+                    <div class="form-field-head">
+                      <label for="editKeyword">Primary Focus Keyword</label>
+                    </div>
+                    <input type="text" id="editKeyword" class="seo-input" style="width:100%;" placeholder="e.g. Digital Marketing Agency" oninput="updateLivePreview()" />
+                  </div>
+
+                  <div class="form-field">
+                    <div class="form-field-head">
+                      <label for="editRobots">Search Indexing (Robots)</label>
+                    </div>
+                    <select id="editRobots" class="seo-select" style="width:100%;" onchange="updateLivePreview()">
+                      <option value="index, follow">index, follow (Public on Google)</option>
+                      <option value="noindex, follow">noindex, follow (Hide from Google)</option>
+                      <option value="noindex, nofollow">noindex, nofollow (Private)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <div class="form-field-head">
+                    <label for="editSecondaryKeywords">Secondary Keywords (comma separated)</label>
+                  </div>
+                  <input type="text" id="editSecondaryKeywords" class="seo-input" style="width:100%;" placeholder="SEO services, PPC ads, lead generation" oninput="updateLivePreview()" />
+                </div>
+
+                <div class="form-field">
+                  <div class="form-field-head">
+                    <label for="editCanonical">Canonical URL</label>
+                  </div>
+                  <input type="url" id="editCanonical" class="seo-input" style="width:100%;" oninput="updateLivePreview()" />
+                </div>
+
+                <!-- Generated HTML Meta Output -->
+                <div class="form-field" style="margin-top: 1.5rem;">
+                  <div class="form-field-head">
+                    <label>Generated Ready-to-Paste &lt;head&gt; Meta Tags</label>
+                    <button class="btn-primary" style="padding:0.35rem 0.75rem; font-size:0.76rem;" onclick="copyGeneratedMetaHtml()">📋 Copy HTML Tags</button>
+                  </div>
+                  <pre class="code-box" id="generatedMetaOutput"></pre>
+                </div>
+              </div>
+
+              <!-- Right: Live Google SERP & Social Card Simulator -->
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem;">
+                  <strong style="font-size:0.86rem; color:#e2e8f0;">🔍 Live Google Search Preview</strong>
+                  <div class="toolbar-group">
+                    <button class="btn-secondary" style="padding:0.3rem 0.65rem; font-size:0.75rem;" onclick="setSerpMode('desktop')">🖥️ Desktop</button>
+                    <button class="btn-secondary" style="padding:0.3rem 0.65rem; font-size:0.75rem;" onclick="setSerpMode('mobile')">📱 Mobile</button>
+                  </div>
+                </div>
+
+                <div class="serp-card" id="serpPreviewCard">
+                  <div class="serp-site-row">
+                    <div class="serp-favicon">DS</div>
+                    <div>
+                      <div class="serp-site-name">Digi Suru</div>
+                      <div class="serp-url" id="serpUrl">https://vishvendrapartapsinghkachwaha-alt.github.io/Digital-growth/</div>
+                    </div>
+                  </div>
+                  <div class="serp-title" id="serpTitle">Page Title Preview</div>
+                  <div class="serp-desc" id="serpDesc">Page description preview appears here as Google displays it.</div>
+                </div>
+
+                <strong style="font-size:0.86rem; color:#e2e8f0; display:block; margin-bottom:0.65rem;">💬 WhatsApp / Facebook / LinkedIn Share Card</strong>
+                <div class="og-card">
+                  <div class="og-banner">
+                    <div style="font-weight:800; font-size:1.15rem; color:#fff;">DIGI SURU</div>
+                    <div style="font-size:0.74rem; color:#bae6fd; margin-top:0.2rem;">Strategy-Driven Digital Marketing Agency</div>
+                  </div>
+                  <div class="og-content">
+                    <div class="og-domain">VISHVENDRAPARTAPSINGHKACHWAHA-ALT.GITHUB.IO</div>
+                    <div class="og-title" id="ogTitlePreview">Page Title</div>
+                    <div class="og-desc" id="ogDescPreview">Description preview...</div>
+                  </div>
+                </div>
+
+                <strong style="font-size:0.86rem; color:#e2e8f0; display:block; margin-bottom:0.65rem;">✅ Real-Time On-Page SEO Checklist</strong>
+                <div id="liveSeoChecklist"></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           TAB 3: KEYWORD PLANNER & TRACKER
+           ====================================================================== -->
+      <section id="tab-keywords" class="tab-pane">
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title">Target Keywords & Ranking Tracker</h2>
+            <div class="toolbar-group">
+              <button class="btn-primary" onclick="exportKeywordsCSV()">📥 Export Keywords CSV</button>
+            </div>
+          </div>
+
+          <div class="panel-body" style="border-bottom: 1px solid var(--seo-border); background: rgba(4,8,20,0.35);">
+            <form onsubmit="addNewKeyword(event)" style="display:grid; grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr auto; gap: 0.65rem; align-items:end;">
+              <div>
+                <label style="display:block; font-size:0.75rem; color:var(--seo-muted); margin-bottom:0.3rem;">Target Keyword *</label>
+                <input type="text" id="kwTerm" class="seo-input" style="width:100%;" placeholder="e.g. Best SEO Agency India" required />
+              </div>
+              <div>
+                <label style="display:block; font-size:0.75rem; color:var(--seo-muted); margin-bottom:0.3rem;">Target Page</label>
+                <select id="kwPage" class="seo-select" style="width:100%;"></select>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.75rem; color:var(--seo-muted); margin-bottom:0.3rem;">Intent</label>
+                <select id="kwIntent" class="seo-select" style="width:100%;">
+                  <option value="Commercial">Commercial</option>
+                  <option value="Transactional">Transactional</option>
+                  <option value="Informational">Informational</option>
+                  <option value="Navigational">Navigational</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.75rem; color:var(--seo-muted); margin-bottom:0.3rem;">Priority</label>
+                <select id="kwPriority" class="seo-select" style="width:100%;">
+                  <option value="High">🔥 High</option>
+                  <option value="Medium">⚡ Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.75rem; color:var(--seo-muted); margin-bottom:0.3rem;">Current Rank</label>
+                <input type="text" id="kwRank" class="seo-input" style="width:100%;" placeholder="e.g. #12" value="Tracking" />
+              </div>
+              <button type="submit" class="btn-primary" style="height:38px;">+ Add</button>
+            </form>
+          </div>
+
+          <div class="table-wrap">
+            <table class="seo-table">
+              <thead>
+                <tr>
+                  <th>Keyword</th>
+                  <th>Assigned Page</th>
+                  <th>Search Intent</th>
+                  <th>Priority</th>
+                  <th>Rank Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="keywordsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           TAB 4: SCHEMA MARKUP (JSON-LD) BUILDER
+           ====================================================================== -->
+      <section id="tab-schema" class="tab-pane">
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title">Structured Data (Schema.org JSON-LD) Generator</h2>
+            <div class="toolbar-group">
+              <select id="schemaType" class="seo-select" onchange="generateSchemaCode()">
+                <option value="organization">Organization / Marketing Agency</option>
+                <option value="localbusiness">LocalBusiness</option>
+                <option value="service">Digital Marketing Service</option>
+                <option value="faq">FAQPage Rich Snippet</option>
+              </select>
+              <button class="btn-primary" onclick="copySchemaCode()">📋 Copy JSON-LD Script</button>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-bottom:1.25rem;">
+              <div>
+                <label style="display:block; font-size:0.78rem; color:var(--seo-muted); margin-bottom:0.35rem;">Brand / Business Name</label>
+                <input type="text" id="schName" class="seo-input" style="width:100%;" value="Digi Suru" oninput="generateSchemaCode()" />
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; color:var(--seo-muted); margin-bottom:0.35rem;">Website URL</label>
+                <input type="text" id="schUrl" class="seo-input" style="width:100%;" value="https://vishvendrapartapsinghkachwaha-alt.github.io/Digital-growth/" oninput="generateSchemaCode()" />
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; color:var(--seo-muted); margin-bottom:0.35rem;">Contact Phone</label>
+                <input type="text" id="schPhone" class="seo-input" style="width:100%;" value="+91 98765 43210" oninput="generateSchemaCode()" />
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; color:var(--seo-muted); margin-bottom:0.35rem;">Contact Email</label>
+                <input type="text" id="schEmail" class="seo-input" style="width:100%;" value="hello@digisuru.com" oninput="generateSchemaCode()" />
+              </div>
+            </div>
+
+            <pre class="code-box" id="schemaOutput"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           TAB 5: SITEMAP, ROBOTS.TXT & EXTERNAL SEO TOOLS
+           ====================================================================== -->
+      <section id="tab-technical" class="tab-pane">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+
+          <!-- Sitemap Generator -->
+          <div class="panel-box" style="margin-bottom:0;">
+            <div class="panel-header">
+              <h2 class="panel-title">🗺️ Auto Sitemap.xml</h2>
+              <div class="toolbar-group">
+                <button class="btn-secondary" onclick="copyTextById('sitemapOutput', 'Sitemap XML copied!')">📋 Copy</button>
+                <button class="btn-primary" onclick="downloadFile('sitemap.xml', document.getElementById('sitemapOutput').textContent, 'application/xml')">⬇️ Download</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <pre class="code-box" id="sitemapOutput"></pre>
+            </div>
+          </div>
+
+          <!-- Robots.txt Generator -->
+          <div class="panel-box" style="margin-bottom:0;">
+            <div class="panel-header">
+              <h2 class="panel-title">🤖 Auto Robots.txt</h2>
+              <div class="toolbar-group">
+                <button class="btn-secondary" onclick="copyTextById('robotsOutput', 'robots.txt copied!')">📋 Copy</button>
+                <button class="btn-primary" onclick="downloadFile('robots.txt', document.getElementById('robotsOutput').textContent, 'text/plain')">⬇️ Download</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <p style="font-size:0.82rem; color:var(--seo-muted); margin-bottom:0.85rem;">Automatically blocks search engines from indexing your private pages (<code>admin.html</code>, <code>secret.html</code>, <code>seo-panel.html</code>).</p>
+              <pre class="code-box" id="robotsOutput"></pre>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- External Official SEO Testing Tools -->
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title">🚀 Quick SEO & Webmaster Tools Launchers</h2>
+          </div>
+          <div class="panel-body">
+            <div class="tools-grid">
+              <a href="https://search.google.com/search-console" target="_blank" class="tool-card">
+                <div>
+                  <strong style="display:block; font-size:0.92rem;">Google Search Console</strong>
+                  <span style="font-size:0.78rem; color:var(--seo-muted);">Submit sitemap & monitor Google clicks</span>
+                </div>
+                <span>↗</span>
+              </a>
+              <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fvishvendrapartapsinghkachwaha-alt.github.io%2FDigital-growth%2F" target="_blank" class="tool-card">
+                <div>
+                  <strong style="display:block; font-size:0.92rem;">PageSpeed Insights</strong>
+                  <span style="font-size:0.78rem; color:var(--seo-muted);">Test Core Web Vitals & mobile speed</span>
+                </div>
+                <span>↗</span>
+              </a>
+              <a href="https://search.google.com/test/rich-results?url=https%3A%2F%2Fvishvendrapartapsinghkachwaha-alt.github.io%2FDigital-growth%2F" target="_blank" class="tool-card">
+                <div>
+                  <strong style="display:block; font-size:0.92rem;">Google Rich Results Test</strong>
+                  <span style="font-size:0.78rem; color:var(--seo-muted);">Verify Schema JSON-LD markup</span>
+                </div>
+                <span>↗</span>
+              </a>
+              <a href="https://developers.facebook.com/tools/debug/?q=https%3A%2F%2Fvishvendrapartapsinghkachwaha-alt.github.io%2FDigital-growth%2F" target="_blank" class="tool-card">
+                <div>
+                  <strong style="display:block; font-size:0.92rem;">Meta / WhatsApp Debugger</strong>
+                  <span style="font-size:0.78rem; color:var(--seo-muted);">Refresh social link share previews</span>
+                </div>
+                <span>↗</span>
+              </a>
+              <a href="https://www.bing.com/webmasters" target="_blank" class="tool-card">
+                <div>
+                  <strong style="display:block; font-size:0.92rem;">Bing Webmaster Tools</strong>
+                  <span style="font-size:0.78rem; color:var(--seo-muted);">Index website on Bing & Yahoo</span>
+                </div>
+                <span>↗</span>
+              </a>
+              <a href="https://tagmanager.google.com/" target="_blank" class="tool-card">
+                <div>
+                  <strong style="display:block; font-size:0.92rem;">Google Tag Manager</strong>
+                  <span style="font-size:0.78rem; color:var(--seo-muted);">Container: GTM-TPZTNQSD</span>
+                </div>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toastMsg">Saved!</div>
+
+  <!-- ==========================================================================
+       3. SEO PANEL CONTROLLER ENGINE
+       ========================================================================== -->
+  <script>
+    const BASE_URL = 'https://vishvendrapartapsinghkachwaha-alt.github.io/Digital-growth/';
+    const DEFAULT_PIN = '2026';
+    const AUTH_SESSION_KEY = 'digiSuruAdminAuth';
+    const PIN_STORAGE_KEY = 'digiSuruAdminPin';
+    const SEO_STORAGE_KEY = 'digiSuruSeoConfig';
+    const KW_STORAGE_KEY = 'digiSuruSeoKeywords';
+
+    // Real baseline metadata extracted from all 17 Digi Suru pages
+    const DEFAULT_PAGES = [
+      {
+        path: 'index.html',
+        name: 'Home / Landing Page',
+        priority: '1.0',
+        changefreq: 'weekly',
+        title: 'Digi Suru | Smarter Digital Marketing Agency for Scalable Growth',
+        description: 'Digi Suru helps ambitious businesses capture qualified prospects, dominate organic search, and scale predictable revenue through strategy-driven digital marketing.',
+        focusKeyword: 'Digital Marketing Agency',
+        secondaryKeywords: 'scalable growth, SEO agency, lead generation, Digi Suru',
+        robots: 'index, follow',
+        canonical: BASE_URL
+      },
+      {
+        path: 'about.html',
+        name: 'About Us',
+        priority: '0.8',
+        changefreq: 'monthly',
+        title: 'About Us | Digi Suru - Strategy-First Marketing Agency',
+        description: "Learn about Digi Suru's mission, vision, and strategy-first philosophy. We partner with ambitious businesses to engineer sustainable digital revenue.",
+        focusKeyword: 'Strategy-First Marketing Agency',
+        secondaryKeywords: 'about Digi Suru, digital marketing team, agency mission',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'about.html'
+      },
+      {
+        path: 'services.html',
+        name: 'Services Overview',
+        priority: '0.9',
+        changefreq: 'weekly',
+        title: 'Our Services | Digi Suru - Comprehensive Digital Marketing Disciplines',
+        description: "Explore Digi Suru's core marketing disciplines: Technical SEO, Google Ads, Social Media Marketing, Web Design, Lead Generation, and Content Strategy.",
+        focusKeyword: 'Digital Marketing Services',
+        secondaryKeywords: 'technical SEO, Google Ads, social media marketing, web design',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'services.html'
+      },
+      {
+        path: 'services/seo.html',
+        name: 'SEO Services',
+        priority: '0.9',
+        changefreq: 'monthly',
+        title: 'Search Engine Optimization (SEO) Services | Digi Suru Agency',
+        description: 'Dominate high-intent organic search. Digi Suru engineers technical SEO, commercial keyword mapping, and authoritative backlink acquisition for B2B brands.',
+        focusKeyword: 'SEO Services',
+        secondaryKeywords: 'search engine optimization, technical SEO, backlink building',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'services/seo.html'
+      },
+      {
+        path: 'services/google-ads.html',
+        name: 'Google Ads & PPC',
+        priority: '0.9',
+        changefreq: 'monthly',
+        title: 'Google Ads & PPC Management Services | Digi Suru Agency',
+        description: 'Capture high-intent buyers with precision Google Ads management. Eliminate wasted ad spend through rigorous negative keywords and conversion landing pages.',
+        focusKeyword: 'Google Ads Management',
+        secondaryKeywords: 'PPC agency, search ads, conversion landing pages, ROI marketing',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'services/google-ads.html'
+      },
+      {
+        path: 'services/social-media-marketing.html',
+        name: 'Social Media Marketing',
+        priority: '0.8',
+        changefreq: 'monthly',
+        title: 'Social Media Marketing & Brand Acquisition | Digi Suru Agency',
+        description: 'Commercial social media marketing for B2B and growing consumer brands. Build authority, nurture warm audiences, and generate qualified sales appointments across Meta and LinkedIn.',
+        focusKeyword: 'Social Media Marketing',
+        secondaryKeywords: 'Meta ads, Instagram marketing, LinkedIn B2B ads, brand growth',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'services/social-media-marketing.html'
+      },
+      {
+        path: 'services/web-design.html',
+        name: 'Web Design & CRO',
+        priority: '0.8',
+        changefreq: 'monthly',
+        title: 'Website Design & Conversion Rate Optimization | Digi Suru Agency',
+        description: 'High-converting website design and front-end engineering for growing businesses. Lightning-fast Core Web Vitals, persuasive UX, and integrated lead funnels.',
+        focusKeyword: 'Website Design',
+        secondaryKeywords: 'conversion rate optimization, CRO, fast websites, landing page design',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'services/web-design.html'
+      },
+      {
+        path: 'services/lead-generation.html',
+        name: 'Lead Generation',
+        priority: '0.9',
+        changefreq: 'monthly',
+        title: 'Full-Funnel Lead Generation Services | Digi Suru Agency',
+        description: 'Turn cold traffic into qualified sales appointments. Digi Suru designs multi-touch lead nurture funnels, high-value lead magnets, and automated qualification systems.',
+        focusKeyword: 'Lead Generation Services',
+        secondaryKeywords: 'B2B leads, sales funnels, qualified appointments, inbound leads',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'services/lead-generation.html'
+      },
+      {
+        path: 'services/content-marketing.html',
+        name: 'Content Marketing',
+        priority: '0.8',
+        changefreq: 'monthly',
+        title: 'Content Marketing & Authority Strategy | Digi Suru Agency',
+        description: 'Build sustainable commercial authority with high-intent content marketing. Digi Suru develops editorial strategies, topic clusters, and whitepapers that generate qualified enterprise pipeline.',
+        focusKeyword: 'Content Marketing',
+        secondaryKeywords: 'editorial strategy, SEO copywriting, topic clusters, brand authority',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'services/content-marketing.html'
+      },
+      {
+        path: 'case-studies.html',
+        name: 'Case Studies',
+        priority: '0.8',
+        changefreq: 'monthly',
+        title: 'Case Studies & Client Results | Digi Suru Agency',
+        description: 'Explore verified case studies and problem-solving methodologies from Digi Suru. Learn how we scale B2B lead generation, SEO, and paid acquisition.',
+        focusKeyword: 'Digital Marketing Case Studies',
+        secondaryKeywords: 'client results, SEO growth proof, ROAS case studies',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'case-studies.html'
+      },
+      {
+        path: 'pricing.html',
+        name: 'Pricing & Packages',
+        priority: '0.9',
+        changefreq: 'monthly',
+        title: 'Pricing & Growth Packages | Digi Suru Agency',
+        description: 'Transparent, value-aligned digital marketing pricing and retainer packages. No hostage contracts, 100% data ownership, and performance accountability.',
+        focusKeyword: 'Digital Marketing Pricing',
+        secondaryKeywords: 'SEO packages, marketing retainer cost, growth plans',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'pricing.html'
+      },
+      {
+        path: 'blog.html',
+        name: 'Blog & Insights',
+        priority: '0.8',
+        changefreq: 'weekly',
+        title: 'Blog & Digital Marketing Insights | Digi Suru Agency',
+        description: 'Actionable digital marketing strategies, SEO breakdowns, Google Ads optimization playbooks, and conversion engineering insights from Digi Suru.',
+        focusKeyword: 'Digital Marketing Blog',
+        secondaryKeywords: 'SEO tips, PPC playbooks, growth marketing guides',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'blog.html'
+      },
+      {
+        path: 'faq.html',
+        name: 'FAQ',
+        priority: '0.7',
+        changefreq: 'monthly',
+        title: 'Frequently Asked Questions | Digi Suru Agency',
+        description: 'Straightforward, honest answers to common digital marketing questions regarding SEO timelines, Google Ads management, pricing models, and agency workflows.',
+        focusKeyword: 'Digital Marketing FAQ',
+        secondaryKeywords: 'SEO timeline, PPC budget questions, agency process',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'faq.html'
+      },
+      {
+        path: 'contact.html',
+        name: 'Contact / Strategy Call',
+        priority: '0.9',
+        changefreq: 'monthly',
+        title: 'Request a Free Strategy Call | Contact Digi Suru Agency',
+        description: 'Book a 30-minute discovery strategy call with senior digital marketing practitioners. We audit your current bottlenecks and map a high-ROI growth plan.',
+        focusKeyword: 'Contact Digi Suru',
+        secondaryKeywords: 'free strategy call, marketing consultation, digital audit',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'contact.html'
+      },
+      {
+        path: 'privacy-policy.html',
+        name: 'Privacy Policy',
+        priority: '0.3',
+        changefreq: 'yearly',
+        title: 'Privacy Policy | Digi Suru Agency',
+        description: 'Digi Suru Agency Privacy Policy. Transparent data handling, prospect confidentiality, and compliance standards.',
+        focusKeyword: 'Privacy Policy',
+        secondaryKeywords: 'data protection, Digi Suru privacy',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'privacy-policy.html'
+      },
+      {
+        path: 'terms-conditions.html',
+        name: 'Terms & Conditions',
+        priority: '0.3',
+        changefreq: 'yearly',
+        title: 'Terms & Conditions | Digi Suru Agency',
+        description: 'Digi Suru Agency Terms of Service. Clear engagement scope, intellectual property ownership, and transparent commercial policies.',
+        focusKeyword: 'Terms & Conditions',
+        secondaryKeywords: 'terms of service, agency policies',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'terms-conditions.html'
+      },
+      {
+        path: 'cookie-policy.html',
+        name: 'Cookie Policy',
+        priority: '0.3',
+        changefreq: 'yearly',
+        title: 'Cookie Policy | Digi Suru Agency',
+        description: 'Digi Suru Agency Cookie Policy. Information on how we utilize cookies and analytical tracking technologies.',
+        focusKeyword: 'Cookie Policy',
+        secondaryKeywords: 'tracking cookies, analytics compliance',
+        robots: 'index, follow',
+        canonical: BASE_URL + 'cookie-policy.html'
+      }
+    ];
+
+    const DEFAULT_KEYWORDS = [
+      { id: 'kw1', term: 'Digital Marketing Agency India', page: 'index.html', intent: 'Commercial', priority: 'High', rank: 'Tracking' },
+      { id: 'kw2', term: 'Technical SEO Services', page: 'services/seo.html', intent: 'Transactional', priority: 'High', rank: 'Tracking' },
+      { id: 'kw3', term: 'Google Ads Management Agency', page: 'services/google-ads.html', intent: 'Transactional', priority: 'High', rank: 'Tracking' },
+      { id: 'kw4', term: 'B2B Lead Generation Services', page: 'services/lead-generation.html', intent: 'Transactional', priority: 'High', rank: 'Tracking' },
+      { id: 'kw5', term: 'High Converting Website Design', page: 'services/web-design.html', intent: 'Commercial', priority: 'Medium', rank: 'Tracking' },
+      { id: 'kw6', term: 'Social Media Marketing Agency', page: 'services/social-media-marketing.html', intent: 'Commercial', priority: 'Medium', rank: 'Tracking' },
+      { id: 'kw7', term: 'Digital Marketing Retainer Pricing', page: 'pricing.html', intent: 'Transactional', priority: 'High', rank: 'Tracking' }
+    ];
+
+    /* ---------------- AUTHENTICATION ---------------- */
+    function checkAuth() {
+      if (sessionStorage.getItem(AUTH_SESSION_KEY) === 'unlocked') {
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('seoPanelView').style.display = 'flex';
+        initPanel();
+      } else {
+        document.getElementById('lockScreen').style.display = 'flex';
+        document.getElementById('seoPanelView').style.display = 'none';
+      }
+    }
+
+    function handlePinSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('seoPinInput');
+      const err = document.getElementById('pinErrorMsg');
+      const currentPin = localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN;
+
+      if (input.value.trim() === currentPin) {
+        sessionStorage.setItem(AUTH_SESSION_KEY, 'unlocked');
+        err.style.display = 'none';
+        checkAuth();
+      } else {
+        err.style.display = 'block';
+        input.classList.add('error');
+        setTimeout(() => input.classList.remove('error'), 450);
+      }
+    }
+
+    function togglePinVisibility() {
+      const inp = document.getElementById('seoPinInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function lockPortal() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      document.getElementById('seoPinInput').value = '';
+      checkAuth();
+    }
+
+    /* ---------------- DATA STORE ---------------- */
+    function getSeoPages() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(SEO_STORAGE_KEY) || '{}');
+      } catch (e) { saved = {}; }
+
+      return DEFAULT_PAGES.map(def => {
+        const custom = saved[def.path];
+        return custom ? { ...def, ...custom } : { ...def };
+      });
+    }
+
+    function saveSeoOverride(pageObj) {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(SEO_STORAGE_KEY) || '{}');
+      } catch (e) { saved = {}; }
+      saved[pageObj.path] = pageObj;
+      localStorage.setItem(SEO_STORAGE_KEY, JSON.stringify(saved));
+    }
+
+    function getKeywords() {
+      try {
+        const raw = localStorage.getItem(KW_STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(KW_STORAGE_KEY, JSON.stringify(DEFAULT_KEYWORDS));
+          return [...DEFAULT_KEYWORDS];
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return [...DEFAULT_KEYWORDS];
+      }
+    }
+
+    function saveKeywords(list) {
+      localStorage.setItem(KW_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    /* ---------------- SEO SCORING ENGINE ---------------- */
+    function evaluatePageSeo(page) {
+      let score = 100;
+      const issues = [];
+      const titleLen = (page.title || '').trim().length;
+      const descLen = (page.description || '').trim().length;
+      const kw = (page.focusKeyword || '').trim().toLowerCase();
+
+      if (titleLen === 0) {
+        score -= 30;
+        issues.push('Missing Title');
+      } else if (titleLen < 30) {
+        score -= 10;
+        issues.push('Title too short (<30)');
+      } else if (titleLen > 60) {
+        score -= 12;
+        issues.push(`Title too long (${titleLen} chars)`);
+      }
+
+      if (descLen === 0) {
+        score -= 30;
+        issues.push('Missing Description');
+      } else if (descLen < 110) {
+        score -= 10;
+        issues.push('Desc short (<110)');
+      } else if (descLen > 160) {
+        score -= 12;
+        issues.push(`Desc too long (${descLen} chars)`);
+      }
+
+      if (!kw) {
+        score -= 10;
+        issues.push('No Focus Keyword');
+      } else {
+        if (!(page.title || '').toLowerCase().includes(kw)) {
+          score -= 8;
+          issues.push('Keyword missing in Title');
+        }
+        if (!(page.description || '').toLowerCase().includes(kw)) {
+          score -= 7;
+          issues.push('Keyword missing in Desc');
+        }
+      }
+
+      if (!page.canonical) {
+        score -= 8;
+        issues.push('Missing Canonical');
+      }
+
+      score = Math.max(0, Math.min(100, score));
+      return { score, issues, titleLen, descLen };
+    }
+
+    /* ---------------- INITIALIZATION ---------------- */
+    function initPanel() {
+      populatePageDropdowns();
+      renderAuditTable();
+      loadPageIntoEditor('index.html');
+      renderKeywordsTable();
+      generateSchemaCode();
+      generateTechnicalFiles();
+      updateTopMetrics();
+    }
+
+    function updateTopMetrics() {
+      const pages = getSeoPages();
+      let totalScore = 0;
+      let warnings = 0;
+      let indexable = 0;
+
+      pages.forEach(p => {
+        const res = evaluatePageSeo(p);
+        totalScore += res.score;
+        if (res.issues.length > 0) warnings++;
+        if ((p.robots || '').includes('index') && !(p.robots || '').includes('noindex')) indexable++;
+      });
+
+      const avg = Math.round(totalScore / pages.length);
+      const scoreEl = document.getElementById('metricOverallScore');
+      scoreEl.textContent = avg + '%';
+      scoreEl.style.color = avg >= 90 ? '#4ade80' : avg >= 75 ? '#fbbf24' : '#fca5a5';
+
+      document.getElementById('metricIndexedCount').textContent = `${indexable} / ${pages.length}`;
+      document.getElementById('metricWarningsCount').textContent = warnings;
+      document.getElementById('metricKeywordCount').textContent = getKeywords().length;
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.seo-tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    /* ---------------- TAB 1: AUDIT TABLE ---------------- */
+    function renderAuditTable() {
+      const pages = getSeoPages();
+      const query = (document.getElementById('auditSearch').value || '').toLowerCase();
+      const filter = document.getElementById('auditFilter').value;
+      const tbody = document.getElementById('auditTableBody');
+
+      const filtered = pages.filter(p => {
+        const ev = evaluatePageSeo(p);
+        if (filter === 'issues' && ev.score >= 90) return false;
+        if (filter === 'perfect' && ev.score < 90) return false;
+        if (query) {
+          const hay = (p.name + ' ' + p.path + ' ' + p.title + ' ' + p.focusKeyword).toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      tbody.innerHTML = filtered.map(p => {
+        const ev = evaluatePageSeo(p);
+        const scoreCls = ev.score >= 90 ? 'score-good' : ev.score >= 75 ? 'score-warn' : 'score-bad';
+        const tColor = ev.titleLen >= 30 && ev.titleLen <= 60 ? '#4ade80' : '#fbbf24';
+        const dColor = ev.descLen >= 110 && ev.descLen <= 160 ? '#4ade80' : '#fbbf24';
+
+        const issueBadges = ev.issues.length === 0
+          ? `<span class="issue-tag ok">✓ All Checks Passed</span>`
+          : ev.issues.map(i => `<span class="issue-tag">⚠ ${escapeHtml(i)}</span>`).join('');
+
+        return `
+          <tr>
+            <td>
+              <strong style="color:#fff;">${escapeHtml(p.name)}</strong>
+              <span class="page-slug">/${escapeHtml(p.path)}</span>
+            </td>
+            <td><span class="score-pill ${scoreCls}">${ev.score}/100</span></td>
+            <td style="max-width:260px;">
+              <div style="color:#e2e8f0; line-height:1.4;">${escapeHtml(p.title)}</div>
+              <span class="len-chip" style="background:rgba(255,255,255,0.06); color:${tColor};">${ev.titleLen} / 60 chars</span>
+            </td>
+            <td style="max-width:300px;">
+              <div style="color:#cbd5e1; font-size:0.8rem; line-height:1.4;">${escapeHtml(p.description)}</div>
+              <span class="len-chip" style="background:rgba(255,255,255,0.06); color:${dColor};">${ev.descLen} / 160 chars</span>
+            </td>
+            <td style="max-width:240px;">
+              <div style="font-size:0.78rem; color:#38bdf8; font-weight:700; margin-bottom:0.25rem;">🎯 ${escapeHtml(p.focusKeyword || 'None')}</div>
+              <div>${issueBadges}</div>
+            </td>
+            <td style="white-space:nowrap;">
+              <button class="btn-primary" style="padding:0.42rem 0.78rem; font-size:0.78rem;" onclick="openInEditor('${p.path}')">✏️ Edit SEO</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openInEditor(path) {
+      document.getElementById('editorPageSelect').value = path;
+      loadPageIntoEditor(path);
+      const editorBtn = document.querySelectorAll('.seo-tab-btn')[1];
+      switchTab('editor', editorBtn);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function runLiveSiteScan() {
+      const pages = getSeoPages();
+      let scanned = 0;
+      for (const p of pages) {
+        try {
+          const resp = await fetch(p.path);
+          if (!resp.ok) continue;
+          const html = await resp.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const liveTitle = doc.querySelector('title')?.textContent?.trim();
+          const liveDesc = doc.querySelector('meta[name="description"]')?.getAttribute('content')?.trim();
+          if (liveTitle) p.title = liveTitle;
+          if (liveDesc) p.description = liveDesc;
+          saveSeoOverride(p);
+          scanned++;
+        } catch (err) {
+          // Browsers block fetch() on local file:// protocol
+        }
+      }
+      if (scanned > 0) {
+        renderAuditTable();
+        updateTopMetrics();
+        showToast(`✅ Live scanned ${scanned} pages successfully!`);
+      } else {
+        showToast('ℹ️ Offline preview active — displaying pre-indexed data for all 17 pages.');
+      }
+    }
+
+    function resetAllSeoToDefaults() {
+      if (!confirm('Reset all custom SEO edits back to default website metadata?')) return;
+      localStorage.removeItem(SEO_STORAGE_KEY);
+      renderAuditTable();
+      loadPageIntoEditor(document.getElementById('editorPageSelect').value || 'index.html');
+      updateTopMetrics();
+      generateTechnicalFiles();
+      showToast('↩️ All SEO settings restored to defaults.');
+    }
+
+    /* ---------------- TAB 2: META EDITOR & SERP PREVIEW ---------------- */
+    function populatePageDropdowns() {
+      const pages = getSeoPages();
+      const opts = pages.map(p => `<option value="${p.path}">${p.name} (/${p.path})</option>`).join('');
+      document.getElementById('editorPageSelect').innerHTML = opts;
+      document.getElementById('kwPage').innerHTML = opts;
+    }
+
+    function loadPageIntoEditor(path) {
+      const page = getSeoPages().find(p => p.path === path) || DEFAULT_PAGES[0];
+      document.getElementById('editTitle').value = page.title || '';
+      document.getElementById('editDesc').value = page.description || '';
+      document.getElementById('editKeyword').value = page.focusKeyword || '';
+      document.getElementById('editSecondaryKeywords').value = page.secondaryKeywords || '';
+      document.getElementById('editRobots').value = page.robots || 'index, follow';
+      document.getElementById('editCanonical').value = page.canonical || (BASE_URL + page.path);
+      updateLivePreview();
+    }
+
+    function updateLivePreview() {
+      const title = document.getElementById('editTitle').value.trim();
+      const desc = document.getElementById('editDesc').value.trim();
+      const kw = document.getElementById('editKeyword').value.trim();
+      const secKw = document.getElementById('editSecondaryKeywords').value.trim();
+      const robots = document.getElementById('editRobots').value;
+      const canonical = document.getElementById('editCanonical').value.trim();
+
+      // Counters & Meters
+      const tLen = title.length;
+      const dLen = desc.length;
+
+      const tCountEl = document.getElementById('titleCharCount');
+      tCountEl.textContent = `${tLen} / 60 chars`;
+      tCountEl.style.color = tLen >= 30 && tLen <= 60 ? '#4ade80' : tLen > 60 ? '#fca5a5' : '#fbbf24';
+
+      const tMeter = document.getElementById('titleMeter');
+      tMeter.style.width = Math.min(100, (tLen / 65) * 100) + '%';
+      tMeter.style.background = tLen >= 30 && tLen <= 60 ? '#10b981' : tLen > 60 ? '#ef4444' : '#f59e0b';
+
+      const dCountEl = document.getElementById('descCharCount');
+      dCountEl.textContent = `${dLen} / 160 chars`;
+      dCountEl.style.color = dLen >= 110 && dLen <= 160 ? '#4ade80' : dLen > 160 ? '#fca5a5' : '#fbbf24';
+
+      const dMeter = document.getElementById('descMeter');
+      dMeter.style.width = Math.min(100, (dLen / 170) * 100) + '%';
+      dMeter.style.background = dLen >= 110 && dLen <= 160 ? '#10b981' : dLen > 160 ? '#ef4444' : '#f59e0b';
+
+      // Google SERP Preview
+      document.getElementById('serpUrl').textContent = canonical || BASE_URL;
+      document.getElementById('serpTitle').textContent = tLen > 60 ? title.slice(0, 57) + '...' : (title || 'Enter a Meta Title...');
+      document.getElementById('serpDesc').textContent = dLen > 160 ? desc.slice(0, 157) + '...' : (desc || 'Enter a Meta Description...');
+
+      // OG Social Preview
+      document.getElementById('ogTitlePreview').textContent = title || 'Digi Suru';
+      document.getElementById('ogDescPreview').textContent = desc || 'Strategy-driven digital marketing agency.';
+
+      // Checklist
+      const kwLower = kw.toLowerCase();
+      const checks = [
+        { ok: tLen >= 30 && tLen <= 60, text: `Meta Title length is optimal (${tLen} chars; target 30–60)` },
+        { ok: dLen >= 110 && dLen <= 160, text: `Meta Description length is optimal (${dLen} chars; target 110–160)` },
+        { ok: kw && title.toLowerCase().includes(kwLower), text: `Focus keyword "${kw || '...'}" appears in Meta Title` },
+        { ok: kw && desc.toLowerCase().includes(kwLower), text: `Focus keyword "${kw || '...'}" appears in Meta Description` },
+        { ok: canonical.startsWith('https://'), text: 'Valid HTTPS Canonical URL configured' }
+      ];
+
+      document.getElementById('liveSeoChecklist').innerHTML = checks.map(c => `
+        <div class="checklist-item">
+          <span style="font-size:0.95rem;">${c.ok ? '✅' : '⚠️'}</span>
+          <span style="color:${c.ok ? '#cbd5e1' : '#fde68a'};">${escapeHtml(c.text)}</span>
+        </div>
+      `).join('');
+
+      // Generate ready-to-paste HTML
+      const allKeywords = [kw, secKw].filter(Boolean).join(', ');
+      const metaHtml = `<!-- SEO Meta Tags (Generated by Digi Suru SEO Panel) -->
+<title>${escapeHtml(title)}</title>
+<meta name="description" content="${escapeHtml(desc)}" />
+<meta name="keywords" content="${escapeHtml(allKeywords)}" />
+<meta name="robots" content="${escapeHtml(robots)}" />
+<link rel="canonical" href="${escapeHtml(canonical)}" />
+
+<!-- Open Graph / WhatsApp / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="${escapeHtml(canonical)}" />
+<meta property="og:title" content="${escapeHtml(title)}" />
+<meta property="og:description" content="${escapeHtml(desc)}" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${escapeHtml(title)}" />
+<meta name="twitter:description" content="${escapeHtml(desc)}" />`;
+
+      document.getElementById('generatedMetaOutput').textContent = metaHtml;
+    }
+
+    function autoOptimizeCurrentPage() {
+      const tInput = document.getElementById('editTitle');
+      const dInput = document.getElementById('editDesc');
+      if (tInput.value.length > 60) {
+        tInput.value = tInput.value.slice(0, 57).replace(/\s+\S*$/, '') + '...';
+      }
+      if (dInput.value.length > 160) {
+        dInput.value = dInput.value.slice(0, 157).replace(/\s+\S*$/, '') + '...';
+      }
+      updateLivePreview();
+      showToast('✨ Adjusted length to Google ideal limits!');
+    }
+
+    function saveCurrentPageSeo() {
+      const path = document.getElementById('editorPageSelect').value;
+      const base = getSeoPages().find(p => p.path === path);
+      const updated = {
+        ...base,
+        title: document.getElementById('editTitle').value.trim(),
+        description: document.getElementById('editDesc').value.trim(),
+        focusKeyword: document.getElementById('editKeyword').value.trim(),
+        secondaryKeywords: document.getElementById('editSecondaryKeywords').value.trim(),
+        robots: document.getElementById('editRobots').value,
+        canonical: document.getElementById('editCanonical').value.trim()
+      };
+      saveSeoOverride(updated);
+      renderAuditTable();
+      updateTopMetrics();
+      generateTechnicalFiles();
+      showToast(`✅ SEO settings saved for /${path}!`);
+    }
+
+    function setSerpMode(mode) {
+      const card = document.getElementById('serpPreviewCard');
+      if (mode === 'mobile') card.classList.add('mobile-mode');
+      else card.classList.remove('mobile-mode');
+    }
+
+    function copyGeneratedMetaHtml() {
+      copyTextById('generatedMetaOutput', '📋 HTML Meta Tags copied to clipboard!');
+    }
+
+    /* ---------------- TAB 3: KEYWORD PLANNER ---------------- */
+    function renderKeywordsTable() {
+      const list = getKeywords();
+      const tbody = document.getElementById('keywordsTableBody');
+      tbody.innerHTML = list.map(k => {
+        const pCls = k.priority === 'High' ? 'score-bad' : k.priority === 'Medium' ? 'score-warn' : 'score-good';
+        return `
+          <tr>
+            <td><strong style="color:#fff;">${escapeHtml(k.term)}</strong></td>
+            <td><span class="page-slug" style="margin:0;">/${escapeHtml(k.page)}</span></td>
+            <td>${escapeHtml(k.intent)}</td>
+            <td><span class="score-pill ${pCls}">${escapeHtml(k.priority)}</span></td>
+            <td>
+              <input type="text" value="${escapeHtml(k.rank)}" class="seo-input" style="width:100px; padding:0.32rem 0.55rem; font-size:0.78rem;" onchange="updateKeywordRank('${k.id}', this.value)" />
+            </td>
+            <td>
+              <button class="btn-secondary" style="padding:0.35rem 0.65rem; font-size:0.75rem; color:#fca5a5;" onclick="deleteKeyword('${k.id}')">🗑️ Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      updateTopMetrics();
+    }
+
+    function addNewKeyword(e) {
+      e.preventDefault();
+      const list = getKeywords();
+      list.unshift({
+        id: 'kw_' + Date.now(),
+        term: document.getElementById('kwTerm').value.trim(),
+        page: document.getElementById('kwPage').value,
+        intent: document.getElementById('kwIntent').value,
+        priority: document.getElementById('kwPriority').value,
+        rank: document.getElementById('kwRank').value.trim() || 'Tracking'
+      });
+      saveKeywords(list);
+      document.getElementById('kwTerm').value = '';
+      renderKeywordsTable();
+      showToast('🎯 Keyword added to tracker!');
+    }
+
+    function updateKeywordRank(id, val) {
+      const list = getKeywords().map(k => k.id === id ? { ...k, rank: val } : k);
+      saveKeywords(list);
+      showToast('✅ Rank status updated!');
+    }
+
+    function deleteKeyword(id) {
+      const list = getKeywords().filter(k => k.id !== id);
+      saveKeywords(list);
+      renderKeywordsTable();
+    }
+
+    function exportKeywordsCSV() {
+      const list = getKeywords();
+      const headers = ['Keyword', 'Target Page', 'Search Intent', 'Priority', 'Current Rank'];
+      const rows = list.map(k => [k.term, k.page, k.intent, k.priority, k.rank].map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(','));
+      downloadFile(`digi_suru_keywords_${todayISO()}.csv`, '\uFEFF' + [headers.join(','), ...rows].join('\r\n'), 'text/csv;charset=utf-8;');
+    }
+
+    /* ---------------- TAB 4: SCHEMA BUILDER ---------------- */
+    function generateSchemaCode() {
+      const type = document.getElementById('schemaType').value;
+      const name = document.getElementById('schName').value.trim() || 'Digi Suru';
+      const url = document.getElementById('schUrl').value.trim() || BASE_URL;
+      const phone = document.getElementById('schPhone').value.trim();
+      const email = document.getElementById('schEmail').value.trim();
+
+      let obj = {};
+      if (type === 'organization') {
+        obj = {
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "name": name,
+          "url": url,
+          "telephone": phone,
+          "email": email,
+          "description": "Strategy-first digital marketing agency offering Technical SEO, Google Ads, Social Media Marketing, Website Design & Lead Generation.",
+          "areaServed": "IN",
+          "priceRange": "₹₹"
+        };
+      } else if (type === 'localbusiness') {
+        obj = {
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "name": name,
+          "url": url,
+          "telephone": phone,
+          "email": email,
+          "openingHours": "Mo-Sa 09:30-18:30",
+          "priceRange": "₹₹"
+        };
+      } else if (type === 'service') {
+        obj = {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "serviceType": "Digital Marketing & SEO Services",
+          "provider": { "@type": "Organization", "name": name, "url": url },
+          "areaServed": { "@type": "Country", "name": "India" }
+        };
+      } else {
+        obj = {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How long does SEO take to show measurable results?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Technical fixes improve crawlability in 30 days, while compounding high-intent organic traffic typically scales within 3 to 6 months." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Digi Suru manage both Google Ads and Meta Ads?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes, Digi Suru runs full-funnel paid acquisition campaigns across Google Search, YouTube, Meta (Facebook/Instagram), and LinkedIn." }
+            }
+          ]
+        };
+      }
+
+      document.getElementById('schemaOutput').textContent =
+        `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n<\/script>`;
+    }
+
+    function copySchemaCode() {
+      copyTextById('schemaOutput', '🧬 Schema JSON-LD script copied!');
+    }
+
+    /* ---------------- TAB 5: TECHNICAL SEO FILES ---------------- */
+    function generateTechnicalFiles() {
+      const pages = getSeoPages().filter(p => !(p.robots || '').includes('noindex'));
+      const dateStr = todayISO();
+
+      const urlsXml = pages.map(p => `  <url>
+    <loc>${p.canonical || (BASE_URL + (p.path === 'index.html' ? '' : p.path))}</loc>
+    <lastmod>${dateStr}</lastmod>
+    <changefreq>${p.changefreq || 'monthly'}</changefreq>
+    <priority>${p.priority || '0.8'}</priority>
+  </url>`).join('\n');
+
+      document.getElementById('sitemapOutput').textContent =
+`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urlsXml}
+</urlset>`;
+
+      document.getElementById('robotsOutput').textContent =
+`User-agent: *
+Disallow: /admin.html
+Disallow: /secret.html
+Disallow: /seo-panel.html
+Allow: /
+
+Sitemap: ${BASE_URL}sitemap.xml`;
+    }
+
+    function exportSeoAuditCSV() {
+      const pages = getSeoPages();
+      const headers = ['Page Name', 'Path', 'SEO Score', 'Title', 'Title Length', 'Description', 'Desc Length', 'Focus Keyword', 'Robots', 'Issues'];
+      const rows = pages.map(p => {
+        const ev = evaluatePageSeo(p);
+        return [
+          p.name, p.path, ev.score, p.title, ev.titleLen, p.description, ev.descLen,
+          p.focusKeyword, p.robots, ev.issues.join('; ') || 'Passed'
+        ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',');
+      });
+      downloadFile(`digi_suru_seo_audit_${todayISO()}.csv`, '\uFEFF' + [headers.join(','), ...rows].join('\r\n'), 'text/csv;charset=utf-8;');
+      showToast('📥 SEO Audit Report downloaded!');
+    }
+
+    /* ---------------- UTILITIES ---------------- */
+    function copyTextById(elId, msg) {
+      const txt = document.getElementById(elId).textContent;
+      navigator.clipboard.writeText(txt).then(() => showToast(msg || 'Copied!')).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg || 'Copied!');
+      });
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.addEventListener('DOMContentLoaded', checkAuth);
+  </script>
+</body>
+</html>
