@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>Digi Suru | Blog Manager & Article Writing Studio</title>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TPZTNQSD');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '929972999979306');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=929972999979306&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <!-- Fonts & Core Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root {
+      --blog-bg: #040814;
+      --blog-card: #0b132b;
+      --blog-card-hover: #111d40;
+      --blog-surface: rgba(4, 8, 20, 0.75);
+      --blog-border: rgba(255, 255, 255, 0.09);
+      --blog-text: #f8fafc;
+      --blog-muted: #94a3b8;
+      --blog-accent: #a855f7;
+      --blog-accent-light: #c084fc;
+      --blog-cyan: #0ea5e9;
+      --blog-cyan-light: #38bdf8;
+      --blog-gold: #f59e0b;
+      --blog-success: #10b981;
+      --blog-danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--blog-bg);
+      color: var(--blog-text);
+      font-family: var(--font-family);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------------- LOCK SCREEN ---------------- */
+    #lockScreen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+      background: radial-gradient(circle at top center, rgba(168, 85, 247, 0.18) 0%, rgba(4, 8, 20, 0.98) 70%);
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(11, 19, 43, 0.88);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(168, 85, 247, 0.15);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .lock-icon-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.4rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(14, 165, 233, 0.2));
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blog-accent-light);
+    }
+
+    .lock-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #ffffff 40%, var(--blog-accent-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lock-subtitle {
+      font-size: 0.88rem;
+      color: var(--blog-muted);
+      margin-bottom: 1.8rem;
+      line-height: 1.5;
+    }
+
+    .pin-input-group {
+      position: relative;
+      margin-bottom: 1.2rem;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 0.95rem 3rem 0.95rem 1.25rem;
+      font-size: 1.2rem;
+      letter-spacing: 0.2em;
+      text-align: center;
+      background: var(--blog-surface);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+    }
+
+    .pin-input:focus {
+      border-color: var(--blog-accent);
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
+    }
+
+    .pin-input.error {
+      border-color: var(--blog-danger) !important;
+      animation: shake 0.35s ease;
+    }
+
+    .pin-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--blog-muted);
+      cursor: pointer;
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 0.95rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blog-accent), #7e22ce);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .lock-error-msg {
+      display: none;
+      color: #fca5a5;
+      font-size: 0.85rem;
+      margin-top: 0.85rem;
+      font-weight: 600;
+    }
+
+    .lock-badge {
+      display: inline-block;
+      margin-top: 1.6rem;
+      padding: 0.35rem 0.85rem;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    /* ---------------- DASHBOARD LAYOUT ---------------- */
+    #blogPanelView {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .portal-nav {
+      background: rgba(6, 11, 25, 0.95);
+      border-bottom: 1px solid var(--blog-border);
+      padding: 0.9rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .portal-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .portal-logo-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .portal-logo-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.22rem 0.65rem;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(14, 165, 233, 0.18));
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: var(--blog-accent-light);
+      border-radius: 9999px;
+      letter-spacing: 0.05em;
+    }
+
+    .portal-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .portal-nav-btn {
+      padding: 0.5rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--blog-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--blog-text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .portal-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .portal-nav-btn.active-link {
+      background: rgba(168, 85, 247, 0.22);
+      border-color: rgba(168, 85, 247, 0.5);
+      color: var(--blog-accent-light);
+    }
+
+    .portal-nav-btn.danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .portal-main {
+      padding: 1.75rem 2rem 3rem;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* ---------------- METRICS GRID ---------------- */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .metric-card {
+      background: var(--blog-card);
+      border: 1px solid var(--blog-border);
+      border-radius: 12px;
+      padding: 1.3rem;
+      transition: all 0.2s ease;
+    }
+
+    .metric-card:hover {
+      border-color: rgba(168, 85, 247, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blog-muted);
+    }
+
+    .metric-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .metric-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .metric-sub {
+      font-size: 0.78rem;
+      color: var(--blog-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* ---------------- TABS ---------------- */
+    .portal-tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--blog-border);
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+
+    .portal-tab-btn {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--blog-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+    }
+
+    .portal-tab-btn:hover { color: #fff; }
+
+    .portal-tab-btn.active {
+      color: var(--blog-accent-light);
+      border-bottom-color: var(--blog-accent);
+      background: rgba(168, 85, 247, 0.08);
+      border-radius: 8px 8px 0 0;
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-pane.active { display: block; }
+
+    /* ---------------- PANEL BOXES ---------------- */
+    .panel-box {
+      background: var(--blog-card);
+      border: 1px solid var(--blog-border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-header {
+      padding: 1.15rem 1.4rem;
+      background: rgba(6, 11, 25, 0.65);
+      border-bottom: 1px solid var(--blog-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel-body { padding: 1.4rem; }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .editor-input, .editor-select, .editor-textarea {
+      background: var(--blog-surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      color: #fff;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .editor-input:focus, .editor-select:focus, .editor-textarea:focus {
+      border-color: var(--blog-accent);
+      box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.25);
+    }
+
+    .editor-select option { background: #0b132b; color: #fff; }
+
+    .btn-publish {
+      padding: 0.62rem 1.2rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, var(--blog-accent), #7e22ce);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+
+    .btn-publish:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+    }
+
+    .btn-action-sec {
+      padding: 0.55rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--blog-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--blog-text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .btn-action-sec:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* ---------------- EDITOR STUDIO ---------------- */
+    .editor-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .editor-split { grid-template-columns: 1fr; }
+    }
+
+    .format-toolbar {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.4rem 0.6rem;
+      background: rgba(4, 8, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px 8px 0 0;
+      border-bottom: none;
+      flex-wrap: wrap;
+    }
+
+    .format-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      padding: 0.28rem 0.55rem;
+      border-radius: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .format-btn:hover {
+      background: var(--blog-accent);
+      color: #fff;
+    }
+
+    .editor-textarea-main {
+      width: 100%;
+      border-radius: 0 0 8px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      min-height: 380px;
+      resize: vertical;
+    }
+
+    /* Live Preview Box */
+    .preview-box {
+      background: #0f172a;
+      border: 1px solid var(--blog-border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .preview-card-mock {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      margin-bottom: 1.5rem;
+    }
+
+    .preview-card-meta {
+      display: flex;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-bottom: 0.75rem;
+      align-items: center;
+    }
+
+    .preview-cat-tag {
+      background: rgba(14, 165, 233, 0.12);
+      color: #0284c7;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    /* ---------------- TABLES ---------------- */
+    .table-wrap { overflow-x: auto; width: 100%; }
+
+    .blog-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    .blog-table th {
+      padding: 0.85rem 1.1rem;
+      background: rgba(4, 8, 20, 0.5);
+      color: var(--blog-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--blog-border);
+      white-space: nowrap;
+    }
+
+    .blog-table td {
+      padding: 1rem 1.1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: top;
+    }
+
+    .blog-table tr:hover td { background: rgba(255, 255, 255, 0.025); }
+
+    /* ---------------- READER MODAL ---------------- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-container {
+      background: #0b132b;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 800px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 1.1rem 1.5rem;
+      background: rgba(4, 8, 20, 0.8);
+      border-bottom: 1px solid var(--blog-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 2rem;
+      overflow-y: auto;
+      color: #e2e8f0;
+      line-height: 1.7;
+    }
+
+    .modal-body h2 { color: #fff; margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.4rem; }
+    .modal-body h3 { color: var(--blog-cyan-light); margin-top: 1.2rem; margin-bottom: 0.5rem; font-size: 1.15rem; }
+    .modal-body p { margin-bottom: 1rem; color: #cbd5e1; }
+    .modal-body blockquote {
+      border-left: 3px solid var(--blog-accent);
+      padding: 0.75rem 1.25rem;
+      margin: 1rem 0;
+      background: rgba(168, 85, 247, 0.08);
+      border-radius: 0 8px 8px 0;
+      color: #e9d5ff;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #065f46;
+      border: 1px solid #10b981;
+      color: #ecfdf5;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TPZTNQSD"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- ==========================================================================
+       1. PRIVATE OWNER PIN LOCK SCREEN
+       ========================================================================== -->
+  <section id="lockScreen" aria-label="Blog Panel Owner Login">
+    <div class="lock-box">
+      <div class="lock-icon-wrap">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+          <path d="M2 2l7.586 7.586"></path>
+          <circle cx="11" cy="11" r="2"></circle>
+        </svg>
+      </div>
+      <h1 class="lock-title">Blog Writing Studio</h1>
+      <p class="lock-subtitle">Private Content Creation & Publishing Center for Digi Suru. Enter your Owner PIN to continue.</p>
+
+      <form onsubmit="handlePinSubmit(event)">
+        <div class="pin-input-group">
+          <input type="password" id="blogPinInput" class="pin-input" placeholder="••••" maxlength="20" autocomplete="current-password" autofocus required />
+          <button type="button" class="pin-toggle-btn" onclick="togglePinVisibility()" title="Show / Hide PIN">👁️</button>
+        </div>
+        <button type="submit" class="lock-btn">🔓 Unlock Writing Studio</button>
+        <div id="pinErrorMsg" class="lock-error-msg">❌ Incorrect PIN. Please try again.</div>
+      </form>
+
+      <div class="lock-badge">🔒 Owner PIN: 2026 (Synced with Admin & SEO Panels)</div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       2. UNLOCKED MASTER BLOG PANEL
+       ========================================================================== -->
+  <div id="blogPanelView">
+
+    <!-- Top Navigation -->
+    <header class="portal-nav">
+      <div class="portal-brand">
+        <a href="index.html" class="portal-logo-text">DIGI SURU</a>
+        <span class="portal-logo-badge">✍️ Blog Studio</span>
+      </div>
+
+      <div class="portal-nav-actions">
+        <a href="admin.html" class="portal-nav-btn">📊 Leads Dashboard</a>
+        <a href="seo-panel.html" class="portal-nav-btn">📈 SEO Panel</a>
+        <a href="blog-panel.html" class="portal-nav-btn active-link">✍️ Blog Panel</a>
+        <a href="blog.html" target="_blank" class="portal-nav-btn">🌐 Live Blog</a>
+        <button class="portal-nav-btn danger" onclick="lockPortal()">🔒 Lock</button>
+      </div>
+    </header>
+
+    <main class="portal-main">
+
+      <!-- Metrics Row -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Published Articles</span>
+            <div class="metric-icon" style="background: rgba(168, 85, 247, 0.15); color: #c084fc;">📚</div>
+          </div>
+          <div class="metric-value" id="metricTotalArticles">0</div>
+          <div class="metric-sub">Active guides displayed on blog.html</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Categories Covered</span>
+            <div class="metric-icon" style="background: rgba(14, 165, 233, 0.15); color: #38bdf8;">🏷️</div>
+          </div>
+          <div class="metric-value" id="metricCategoriesCount">6</div>
+          <div class="metric-sub">SEO, Google Ads, Social, CRO, Lead Gen, Content</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Live Sync Status</span>
+            <div class="metric-icon" style="background: rgba(16, 185, 129, 0.15); color: #4ade80;">⚡</div>
+          </div>
+          <div class="metric-value" style="font-size:1.3rem; color:#4ade80;">Automatic</div>
+          <div class="metric-sub">Publishes instantly to visitors</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Writing Drafts</span>
+            <div class="metric-icon" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24;">📝</div>
+          </div>
+          <div class="metric-value" id="metricDraftsCount" style="color: #fbbf24;">0</div>
+          <div class="metric-sub">Work in progress articles</div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="portal-tabs" role="tablist">
+        <button class="portal-tab-btn active" onclick="switchTab('writer', this)">✍️ Write & Publish Article</button>
+        <button class="portal-tab-btn" onclick="switchTab('manage', this)">📋 All Articles Management</button>
+        <button class="portal-tab-btn" onclick="switchTab('backup', this)">💾 Backup, Export & Embed Code</button>
+      </div>
+
+      <!-- ======================================================================
+           TAB 1: WRITE & PUBLISH ARTICLE STUDIO
+           ====================================================================== -->
+      <section id="tab-writer" class="tab-pane active">
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title" id="editorHeading">✍️ New Article Studio</h2>
+            <div class="toolbar-group">
+              <button class="btn-action-sec" onclick="resetEditor()">↩️ Clear / New</button>
+              <button class="btn-action-sec" onclick="openFullReaderPreview()">👁️ Full Reader Preview</button>
+              <button class="btn-action-sec" style="color:#fbbf24;" onclick="saveArticleDraft()">💾 Save Draft</button>
+              <button class="btn-publish" onclick="publishCurrentArticle()">🚀 Publish to Website</button>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div class="editor-split">
+
+              <!-- Left Column: Form Fields & Body -->
+              <div>
+                <input type="hidden" id="editArticleId" value="" />
+
+                <div style="margin-bottom: 1.15rem;">
+                  <label style="display:block; font-size:0.82rem; font-weight:700; color:#e2e8f0; margin-bottom:0.35rem;">Article Headline / Title *</label>
+                  <input type="text" id="postTitle" class="editor-input" style="width:100%; font-size:1.05rem; font-weight:700;" placeholder="e.g. 5 Google Ads Mistakes Costing You Qualified Leads in 2026" oninput="updateLivePreview()" required />
+                </div>
+
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.15rem;">
+                  <div>
+                    <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--blog-muted); margin-bottom:0.35rem;">Category *</label>
+                    <select id="postCategory" class="editor-select" style="width:100%;" onchange="updateLivePreview()">
+                      <option value="seo">SEO (Search Engine Optimization)</option>
+                      <option value="google-ads">Google Ads & PPC</option>
+                      <option value="social">Social Media Marketing</option>
+                      <option value="cro">Website Growth & CRO</option>
+                      <option value="lead-gen">Full-Funnel Lead Generation</option>
+                      <option value="content">Content Marketing & Strategy</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--blog-muted); margin-bottom:0.35rem;">Estimated Read Time</label>
+                    <input type="text" id="postReadTime" class="editor-input" style="width:100%;" value="7 min read" oninput="updateLivePreview()" />
+                  </div>
+
+                  <div>
+                    <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--blog-muted); margin-bottom:0.35rem;">Author Signature</label>
+                    <input type="text" id="postAuthor" class="editor-input" style="width:100%;" value="By Senior Growth Strategist" oninput="updateLivePreview()" />
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.15rem;">
+                  <div>
+                    <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--blog-muted); margin-bottom:0.35rem;">Card Link Target URL</label>
+                    <select id="postLinkUrl" class="editor-select" style="width:100%;" onchange="autoFillLinkText(this.value); updateLivePreview();">
+                      <option value="services/seo.html">services/seo.html (SEO Services)</option>
+                      <option value="services/google-ads.html">services/google-ads.html (Google Ads)</option>
+                      <option value="services/web-design.html">services/web-design.html (Web Design & CRO)</option>
+                      <option value="services/lead-generation.html">services/lead-generation.html (Lead Gen)</option>
+                      <option value="services/social-media-marketing.html">services/social-media-marketing.html (Social Growth)</option>
+                      <option value="services/content-marketing.html">services/content-marketing.html (Content Strategy)</option>
+                      <option value="case-studies.html">case-studies.html (Case Studies)</option>
+                      <option value="contact.html">contact.html (Free Strategy Call)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--blog-muted); margin-bottom:0.35rem;">Link Button Anchor Text</label>
+                    <input type="text" id="postLinkText" class="editor-input" style="width:100%;" value="Explore SEO Services →" oninput="updateLivePreview()" />
+                  </div>
+                </div>
+
+                <div style="margin-bottom: 1.15rem;">
+                  <label style="display:block; font-size:0.82rem; font-weight:700; color:#e2e8f0; margin-bottom:0.35rem;">Article Card Excerpt (Summary for Blog Grid)</label>
+                  <textarea id="postExcerpt" rows="2" class="editor-textarea" style="width:100%; resize:vertical;" placeholder="Write a short 2-sentence hook that convinces visitors to read..." oninput="updateLivePreview()"></textarea>
+                </div>
+
+                <!-- Rich Content Formatting Toolbar -->
+                <div style="margin-bottom: 0.5rem;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                    <label style="font-size:0.82rem; font-weight:700; color:#e2e8f0;">Full Article Content (Markdown or HTML)</label>
+                    <span style="font-size:0.75rem; font-family:'JetBrains Mono', monospace; color:var(--blog-muted);" id="wordCountLabel">0 words • ~0 min</span>
+                  </div>
+
+                  <div class="format-toolbar">
+                    <button type="button" class="format-btn" onclick="insertFormat('**', '**')"><b>B</b></button>
+                    <button type="button" class="format-btn" onclick="insertFormat('*', '*')"><i>I</i></button>
+                    <button type="button" class="format-btn" onclick="insertFormat('\n## ', '\n')">H2</button>
+                    <button type="button" class="format-btn" onclick="insertFormat('\n### ', '\n')">H3</button>
+                    <button type="button" class="format-btn" onclick="insertFormat('\n> ', '\n')">❝ Quote</button>
+                    <button type="button" class="format-btn" onclick="insertFormat('\n- ', '\n')">• List</button>
+                    <button type="button" class="format-btn" onclick="insertFormat('[', '](https://)')">🔗 Link</button>
+                    <button type="button" class="format-btn" onclick="insertTakeawayBox()">⚡ Takeaway</button>
+                  </div>
+                  <textarea id="postContent" class="editor-textarea editor-textarea-main" placeholder="Write your full guide here. Use ## for headings, > for quotes, - for bullet points..." oninput="updateLivePreview()"></textarea>
+                </div>
+              </div>
+
+              <!-- Right Column: Live Reader & Card Preview -->
+              <div>
+                <strong style="font-size:0.86rem; color:#e2e8f0; display:block; margin-bottom:0.65rem;">🎴 Live Blog Grid Card Preview</strong>
+                <div class="preview-card-mock">
+                  <div class="preview-card-meta">
+                    <span class="preview-cat-tag" id="prevCatBadge">SEO</span>
+                    <span id="prevMetaRead">• 7 min read</span>
+                    <span id="prevMetaDate">• November 2026</span>
+                  </div>
+                  <h3 id="prevCardTitle" style="font-size:1.15rem; color:#0f172a; font-weight:800; margin:0 0 0.5rem; line-height:1.4;">Article Title Preview</h3>
+                  <p id="prevCardExcerpt" style="font-size:0.88rem; color:#475569; line-height:1.5; margin:0 0 1rem;">Article short summary will appear here on your blog grid.</p>
+                  <div style="font-size:0.82rem; font-weight:700; color:#0f172a; padding-top:0.75rem; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+                    <span id="prevCardAuthor">By Senior Growth Strategist</span>
+                    <span style="color:#0284c7; font-weight:800;" id="prevCardLink">Read Article →</span>
+                  </div>
+                </div>
+
+                <strong style="font-size:0.86rem; color:#e2e8f0; display:block; margin-bottom:0.65rem;">📖 Live Formatted Article Preview</strong>
+                <div class="preview-box" id="previewArticleFormatted">
+                  <em style="color:var(--blog-muted); font-size:0.85rem;">Start writing your article content on the left to see the formatted reader view here...</em>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           TAB 2: ALL ARTICLES MANAGEMENT TABLE
+           ====================================================================== -->
+      <section id="tab-manage" class="tab-pane">
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title">📚 Published Articles & Drafts</h2>
+            <div class="toolbar-group">
+              <input type="text" id="articleSearch" class="editor-input" placeholder="🔍 Search articles..." oninput="renderArticlesTable()" style="min-width:210px;" />
+              <select id="articleCategoryFilter" class="editor-select" onchange="renderArticlesTable()">
+                <option value="all">All Categories</option>
+                <option value="seo">SEO</option>
+                <option value="google-ads">Google Ads</option>
+                <option value="social">Social Media</option>
+                <option value="cro">Website Growth</option>
+                <option value="lead-gen">Lead Generation</option>
+                <option value="content">Content Marketing</option>
+              </select>
+              <button class="btn-publish" style="padding:0.5rem 0.95rem; font-size:0.82rem;" onclick="openNewPostTab()">+ Write New Article</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="blog-table">
+              <thead>
+                <tr>
+                  <th>Category & Date</th>
+                  <th>Article Title & Excerpt</th>
+                  <th>Author & Read Time</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="articlesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           TAB 3: BACKUP, EXPORT & EMBED CODE
+           ====================================================================== -->
+      <section id="tab-backup" class="tab-pane">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:1.5rem; margin-bottom:1.5rem;">
+
+          <div class="panel-box" style="margin-bottom:0;">
+            <div class="panel-header">
+              <h2 class="panel-title">💾 Backup & JSON Sync</h2>
+              <div class="toolbar-group">
+                <button class="btn-action-sec" onclick="exportArticlesJSON()">📥 Export JSON</button>
+                <button class="btn-action-sec" onclick="triggerImportJSON()">📤 Import JSON</button>
+                <input type="file" id="jsonFileInput" accept=".json" style="display:none;" onchange="handleFileImport(event)" />
+              </div>
+            </div>
+            <div class="panel-body">
+              <p style="font-size:0.84rem; color:var(--blog-muted); line-height:1.6; margin-bottom:1rem;">
+                Download your full blog library as a structured JSON backup. You can restore your articles on any device or computer.
+              </p>
+              <button class="btn-action-sec" style="color:#fca5a5;" onclick="resetArticlesToDefaults()">↩️ Reset All to Default 6 Articles</button>
+            </div>
+          </div>
+
+          <div class="panel-box" style="margin-bottom:0;">
+            <div class="panel-header">
+              <h2 class="panel-title">📋 Static HTML Code Generator</h2>
+              <div class="toolbar-group">
+                <button class="btn-publish" style="padding:0.45rem 0.85rem; font-size:0.78rem;" onclick="copyStaticHtmlCode()">📋 Copy HTML</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <p style="font-size:0.84rem; color:var(--blog-muted); line-height:1.6; margin-bottom:0.75rem;">
+                Ready-to-paste HTML for all your articles if you want to hardcode them into <code>blog.html</code> source.
+              </p>
+              <pre id="staticHtmlOutput" style="background:#020617; border:1px solid rgba(168,85,247,0.25); border-radius:8px; padding:0.85rem; font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:#bae6fd; max-height:220px; overflow-y:auto; white-space:pre-wrap;"></pre>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Full Reader Modal -->
+  <div class="modal-overlay" id="readerModal">
+    <div class="modal-container">
+      <div class="modal-head">
+        <span style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--blog-accent-light);" id="modalCategoryBadge">Category</span>
+        <button class="btn-action-sec" onclick="closeReaderModal()">✕ Close</button>
+      </div>
+      <div class="modal-body" id="modalArticleContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg">Saved!</div>
+
+  <!-- ==========================================================================
+       3. BLOG ENGINE CONTROLLER LOGIC
+       ========================================================================== -->
+  <script>
+    const DEFAULT_PIN = '2026';
+    const AUTH_SESSION_KEY = 'digiSuruAdminAuth';
+    const PIN_STORAGE_KEY = 'digiSuruAdminPin';
+    const BLOG_STORAGE_KEY = 'digiSuruBlogs';
+
+    // Curated default 6 strategic marketing articles
+    const DEFAULT_BLOGS = [
+      {
+        id: 'blog_1',
+        title: 'Why 90% of B2B Keywords Drive Zero Pipeline (And How to Fix It)',
+        category: 'seo',
+        readTime: '8 min read',
+        date: 'September 2026',
+        author: 'By Senior Search Strategist',
+        linkUrl: 'services/seo.html',
+        linkText: 'Explore SEO Services →',
+        status: 'published',
+        excerpt: 'Informational search volume does not equal revenue. Learn how to identify commercial intent search terms that rank bottom-of-funnel decision-makers directly into your pipeline.',
+        content: `## The Traffic Trap in Modern B2B Search
+
+Most SEO agencies celebrate when an informational blog post about "what is marketing" hits 10,000 monthly impressions. But when sales leadership looks at HubSpot or Salesforce, zero pipeline was generated.
+
+### 1. The Intent Disconnect
+Informational queries attract students, researchers, and competitors. Commercial queries ("enterprise CRM integration agency", "technical SEO audit service") are typed exclusively by buyers holding credit cards.
+
+> **Key Rule**: A keyword with 200 monthly commercial searches is worth 100x more revenue than a broad definition term with 50,000 casual searches.
+
+### 2. How to Re-Engineer Your Keyword Strategy
+- Map every target URL to a specific commercial objection.
+- Build bottom-of-funnel comparison and alternative landing pages.
+- Integrate direct conversion lead funnels inside every strategic guide.`
+      },
+      {
+        id: 'blog_2',
+        title: 'The Negative Keyword Playbook: How We Slashed Wasted Spend by 38%',
+        category: 'google-ads',
+        readTime: '6 min read',
+        date: 'September 2026',
+        author: 'By Head of Paid Media',
+        linkUrl: 'services/google-ads.html',
+        linkText: 'Explore Google Ads →',
+        status: 'published',
+        excerpt: 'Most Google Ads accounts lose thousands every month on irrelevant search queries. Here is our step-by-step audit framework to eliminate budget waste and lower acquisition costs.',
+        content: `## Why Broad Match Silently Drains Paid Budgets
+
+Google's AI automated bidding frequently matches your high-value keywords to completely unrelated intent ("free jobs", "cheap alternatives", "definition of").
+
+### Our Negative Keyword Governance Framework
+1. **Universal Account-Level Negatives**: Strip away all job seeker, student, and DIY queries across all ad groups.
+2. **Search Term Telemetry Audits**: Review actual query logs weekly rather than trusting Google's automated recommendations.
+3. **Exact-Match Isolation**: Separate tested high-ROAS search queries into dedicated single-theme ad groups.`
+      },
+      {
+        id: 'blog_3',
+        title: '7 Landing Page Mistakes That Quietly Kill B2B Conversion Rates',
+        category: 'cro',
+        readTime: '7 min read',
+        date: 'August 2026',
+        author: 'By Senior UI/UX Designer',
+        linkUrl: 'services/web-design.html',
+        linkText: 'Explore Web Design & CRO →',
+        status: 'published',
+        excerpt: 'From vague value propositions to friction-heavy form fields: a senior conversion rate optimization breakdown of why qualified visitors bounce without submitting inquiries.',
+        content: `## The 5-Second Conversion Rule
+
+When an executive lands on your website, you have under 5 seconds to answer three critical subconscious questions:
+- What exactly do you do?
+- Who do you do it for?
+- Why should I trust you over the competition?
+
+### Top Bottlenecks We Audit & Fix:
+- **Hero Headline Ambiguity**: Clever slogans lose deals; clear value propositions win deals.
+- **Friction-Heavy Form Fields**: Asking for 12 fields on first contact slashes lead submissions by up to 60%.
+- **Missing Proof Above the Fold**: Quantified customer metrics must be visible before the user scrolls.`
+      },
+      {
+        id: 'blog_4',
+        title: 'The Full-Funnel Architecture That Powers Predictable Inbound Sales',
+        category: 'lead-gen',
+        readTime: '9 min read',
+        date: 'August 2026',
+        author: 'By Managing Director',
+        linkUrl: 'services/lead-generation.html',
+        linkText: 'Explore Lead Generation →',
+        status: 'published',
+        excerpt: 'Why single-touch marketing fails in competitive markets. How to map awareness, consideration, and conversion into an automated, multi-channel inbound growth engine.',
+        content: `## The Death of Single-Touch Marketing
+
+B2B buyers now require an average of 8 distinct touchpoints across search, social, and email before booking a sales appointment.
+
+### The 3-Tier Multi-Touch Engine
+- **Top of Funnel**: High-value problem teardowns that earn attention.
+- **Middle of Funnel**: Interactive calculators, audit templates, and client case studies.
+- **Bottom of Funnel**: Direct strategy discovery calls and customized ROI roadmaps.`
+      },
+      {
+        id: 'blog_5',
+        title: 'Stop Posting for Likes: How to Measure Commercial Social Media ROI',
+        category: 'social',
+        readTime: '5 min read',
+        date: 'August 2026',
+        author: 'By Social Media Lead',
+        linkUrl: 'services/social-media-marketing.html',
+        linkText: 'Explore Social Growth →',
+        status: 'published',
+        excerpt: 'How to shift from meaningless vanity engagement to building market authority, capturing warm retargeting audiences, and booking qualified sales appointments on LinkedIn and Meta.',
+        content: `## Vanity Metrics vs. Sales Pipeline
+
+Likes, impressions, and viral views do not pay payroll. Commercial social media is about nurturing qualified buyers through authoritative content and capturing retargeting audiences.`
+      },
+      {
+        id: 'blog_6',
+        title: 'How to Build Content Pillars That Compounding Organic Authority',
+        category: 'content',
+        readTime: '10 min read',
+        date: 'July 2026',
+        author: 'By Content Strategist',
+        linkUrl: 'services/content-marketing.html',
+        linkText: 'Explore Content Strategy →',
+        status: 'published',
+        excerpt: 'A step-by-step masterclass on topical authority, semantic entity mapping, and building cluster hubs that dominate competitive organic search results.',
+        content: `## Building Topic Clusters in Google's Semantic Era
+
+Google no longer ranks individual standalone pages. It evaluates whether your domain possesses complete topical depth across an entire commercial discipline.`
+      }
+    ];
+
+    /* ---------------- AUTHENTICATION ---------------- */
+    function checkAuth() {
+      if (sessionStorage.getItem(AUTH_SESSION_KEY) === 'unlocked') {
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('blogPanelView').style.display = 'flex';
+        initBlogPanel();
+      } else {
+        document.getElementById('lockScreen').style.display = 'flex';
+        document.getElementById('blogPanelView').style.display = 'none';
+      }
+    }
+
+    function handlePinSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('blogPinInput');
+      const err = document.getElementById('pinErrorMsg');
+      const currentPin = localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN;
+
+      if (input.value.trim() === currentPin) {
+        sessionStorage.setItem(AUTH_SESSION_KEY, 'unlocked');
+        err.style.display = 'none';
+        checkAuth();
+      } else {
+        err.style.display = 'block';
+        input.classList.add('error');
+        setTimeout(() => input.classList.remove('error'), 450);
+      }
+    }
+
+    function togglePinVisibility() {
+      const inp = document.getElementById('blogPinInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function lockPortal() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      document.getElementById('blogPinInput').value = '';
+      checkAuth();
+    }
+
+    /* ---------------- DATA ACCESS ---------------- */
+    function getStoredBlogs() {
+      try {
+        const raw = localStorage.getItem(BLOG_STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(BLOG_STORAGE_KEY, JSON.stringify(DEFAULT_BLOGS));
+          return [...DEFAULT_BLOGS];
+        }
+        return JSON.parse(raw);
+      } catch (err) {
+        return [...DEFAULT_BLOGS];
+      }
+    }
+
+    function saveBlogs(list) {
+      localStorage.setItem(BLOG_STORAGE_KEY, JSON.stringify(list));
+      updateMetrics();
+      renderArticlesTable();
+      updateStaticHtmlPreview();
+    }
+
+    /* ---------------- INITIALIZATION ---------------- */
+    function initBlogPanel() {
+      updateMetrics();
+      renderArticlesTable();
+      updateStaticHtmlPreview();
+      updateLivePreview();
+    }
+
+    function updateMetrics() {
+      const blogs = getStoredBlogs();
+      const published = blogs.filter(b => b.status !== 'draft');
+      const drafts = blogs.filter(b => b.status === 'draft');
+
+      document.getElementById('metricTotalArticles').textContent = published.length;
+      document.getElementById('metricDraftsCount').textContent = drafts.length;
+
+      const cats = new Set(blogs.map(b => b.category));
+      document.getElementById('metricCategoriesCount').textContent = cats.size;
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.portal-tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    /* ---------------- TAB 1: WRITER & LIVE PREVIEW ---------------- */
+    const categoryLabels = {
+      'seo': 'SEO',
+      'google-ads': 'Google Ads',
+      'social': 'Social Media',
+      'cro': 'Website Growth',
+      'lead-gen': 'Lead Generation',
+      'content': 'Content Marketing'
+    };
+
+    function autoFillLinkText(url) {
+      const map = {
+        'services/seo.html': 'Explore SEO Services →',
+        'services/google-ads.html': 'Explore Google Ads →',
+        'services/web-design.html': 'Explore Web Design & CRO →',
+        'services/lead-generation.html': 'Explore Lead Generation →',
+        'services/social-media-marketing.html': 'Explore Social Growth →',
+        'services/content-marketing.html': 'Explore Content Strategy →',
+        'case-studies.html': 'View Verified Case Studies →',
+        'contact.html': 'Request Free Strategy Call →'
+      };
+      if (map[url]) {
+        document.getElementById('postLinkText').value = map[url];
+      }
+    }
+
+    function updateLivePreview() {
+      const title = document.getElementById('postTitle').value.trim() || 'Article Title Preview';
+      const cat = document.getElementById('postCategory').value;
+      const readTime = document.getElementById('postReadTime').value.trim() || '6 min read';
+      const author = document.getElementById('postAuthor').value.trim() || 'By Senior Growth Strategist';
+      const excerpt = document.getElementById('postExcerpt').value.trim() || 'Article short summary will appear here on your blog grid.';
+      const linkText = document.getElementById('postLinkText').value.trim() || 'Read Article →';
+      const content = document.getElementById('postContent').value;
+
+      // Update Card Mock
+      document.getElementById('prevCatBadge').textContent = categoryLabels[cat] || cat;
+      document.getElementById('prevMetaRead').textContent = `• ${readTime}`;
+      document.getElementById('prevCardTitle').textContent = title;
+      document.getElementById('prevCardExcerpt').textContent = excerpt;
+      document.getElementById('prevCardAuthor').textContent = author;
+      document.getElementById('prevCardLink').textContent = linkText;
+
+      // Word count
+      const words = content.trim().length > 0 ? content.trim().split(/\s+/).length : 0;
+      const estMin = Math.max(1, Math.round(words / 200));
+      document.getElementById('wordCountLabel').textContent = `${words} words • ~${estMin} min read`;
+
+      // Render Markdown/HTML Preview
+      const renderedHtml = markdownToHtml(content);
+      const prevBox = document.getElementById('previewArticleFormatted');
+      if (content.trim().length === 0) {
+        prevBox.innerHTML = '<em style="color:var(--blog-muted); font-size:0.85rem;">Start writing your article content on the left to see the formatted reader view here...</em>';
+      } else {
+        prevBox.innerHTML = `
+          <h2 style="color:#fff; font-size:1.35rem; margin-bottom:0.75rem;">${escapeHtml(title)}</h2>
+          <div style="font-size:0.78rem; color:var(--blog-accent-light); margin-bottom:1.25rem;">${escapeHtml(author)} • ${readTime}</div>
+          ${renderedHtml}
+        `;
+      }
+    }
+
+    function insertFormat(prefix, suffix) {
+      const textarea = document.getElementById('postContent');
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const selected = textarea.value.substring(start, end) || 'text';
+      const replacement = prefix + selected + suffix;
+
+      textarea.value = textarea.value.substring(0, start) + replacement + textarea.value.substring(end);
+      textarea.focus();
+      textarea.selectionStart = start + prefix.length;
+      textarea.selectionEnd = start + prefix.length + selected.length;
+      updateLivePreview();
+    }
+
+    function insertTakeawayBox() {
+      const takeaway = `\n> **Key Takeaway**: Implement this framework to immediately eliminate conversion friction and capture ready-to-buy decision-makers.\n`;
+      const textarea = document.getElementById('postContent');
+      textarea.value += takeaway;
+      textarea.focus();
+      updateLivePreview();
+    }
+
+    function publishCurrentArticle() {
+      saveArticleWithStatus('published');
+    }
+
+    function saveArticleDraft() {
+      saveArticleWithStatus('draft');
+    }
+
+    function saveArticleWithStatus(status) {
+      const title = document.getElementById('postTitle').value.trim();
+      if (!title) {
+        alert('Please enter an article title!');
+        document.getElementById('postTitle').focus();
+        return;
+      }
+
+      const id = document.getElementById('editArticleId').value || ('blog_' + Date.now());
+      const category = document.getElementById('postCategory').value;
+      const readTime = document.getElementById('postReadTime').value.trim() || '6 min read';
+      const author = document.getElementById('postAuthor').value.trim() || 'By Digi Suru Strategist';
+      const linkUrl = document.getElementById('postLinkUrl').value;
+      const linkText = document.getElementById('postLinkText').value.trim() || 'Read Strategy Guide →';
+      const excerpt = document.getElementById('postExcerpt').value.trim() || title;
+      const content = document.getElementById('postContent').value.trim();
+      const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      const d = new Date();
+      const dateStr = `${monthNames[d.getMonth()]} ${d.getFullYear()}`;
+
+      const newArticle = {
+        id,
+        title,
+        category,
+        readTime,
+        date: dateStr,
+        author,
+        linkUrl,
+        linkText,
+        status,
+        excerpt,
+        content
+      };
+
+      let list = getStoredBlogs();
+      const existingIdx = list.findIndex(b => b.id === id);
+
+      if (existingIdx >= 0) {
+        list[existingIdx] = newArticle;
+      } else {
+        list.unshift(newArticle); // Put newest article first!
+      }
+
+      saveBlogs(list);
+      showToast(status === 'published' ? '🚀 Article published successfully to live blog!' : '💾 Draft saved!');
+      resetEditor();
+      switchTab('manage', document.querySelectorAll('.portal-tab-btn')[1]);
+    }
+
+    function resetEditor() {
+      document.getElementById('editArticleId').value = '';
+      document.getElementById('editorHeading').textContent = '✍️ New Article Studio';
+      document.getElementById('postTitle').value = '';
+      document.getElementById('postCategory').value = 'seo';
+      document.getElementById('postReadTime').value = '7 min read';
+      document.getElementById('postAuthor').value = 'By Senior Growth Strategist';
+      document.getElementById('postLinkUrl').value = 'services/seo.html';
+      document.getElementById('postLinkText').value = 'Explore SEO Services →';
+      document.getElementById('postExcerpt').value = '';
+      document.getElementById('postContent').value = '';
+      updateLivePreview();
+    }
+
+    function editArticle(id) {
+      const list = getStoredBlogs();
+      const article = list.find(b => b.id === id);
+      if (!article) return;
+
+      document.getElementById('editArticleId').value = article.id;
+      document.getElementById('editorHeading').textContent = '✏️ Edit Article: ' + article.title.slice(0, 30) + '...';
+      document.getElementById('postTitle').value = article.title;
+      document.getElementById('postCategory').value = article.category || 'seo';
+      document.getElementById('postReadTime').value = article.readTime || '6 min read';
+      document.getElementById('postAuthor').value = article.author || 'By Digi Suru Strategist';
+      document.getElementById('postLinkUrl').value = article.linkUrl || 'services/seo.html';
+      document.getElementById('postLinkText').value = article.linkText || 'Read Strategy Guide →';
+      document.getElementById('postExcerpt').value = article.excerpt || '';
+      document.getElementById('postContent').value = article.content || '';
+
+      updateLivePreview();
+      switchTab('writer', document.querySelectorAll('.portal-tab-btn')[0]);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openNewPostTab() {
+      resetEditor();
+      switchTab('writer', document.querySelectorAll('.portal-tab-btn')[0]);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------------- TAB 2: ARTICLES MANAGEMENT ---------------- */
+    function renderArticlesTable() {
+      const list = getStoredBlogs();
+      const query = (document.getElementById('articleSearch').value || '').toLowerCase();
+      const filter = document.getElementById('articleCategoryFilter').value;
+      const tbody = document.getElementById('articlesTableBody');
+
+      const filtered = list.filter(b => {
+        if (filter !== 'all' && b.category !== filter) return false;
+        if (query) {
+          const hay = (b.title + ' ' + b.excerpt + ' ' + b.author + ' ' + b.category).toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:2.5rem; color:var(--blog-muted);">No articles found matching your criteria.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(b => {
+        const catLabel = categoryLabels[b.category] || b.category;
+        const isDraft = b.status === 'draft';
+
+        return `
+          <tr>
+            <td>
+              <span class="preview-cat-tag" style="display:inline-block; margin-bottom:0.3rem;">${escapeHtml(catLabel)}</span>
+              <div style="font-size:0.75rem; color:var(--blog-muted); font-family:'JetBrains Mono',monospace;">${escapeHtml(b.date || 'Recent')}</div>
+            </td>
+            <td style="max-width:320px;">
+              <strong style="color:#fff; font-size:0.92rem; display:block; margin-bottom:0.25rem;">${escapeHtml(b.title)}</strong>
+              <div style="font-size:0.78rem; color:#94a3b8; line-height:1.4;">${escapeHtml(b.excerpt || '')}</div>
+            </td>
+            <td style="white-space:nowrap;">
+              <div style="color:#e2e8f0; font-size:0.82rem;">${escapeHtml(b.author || '')}</div>
+              <div style="color:var(--blog-muted); font-size:0.74rem;">⏱️ ${escapeHtml(b.readTime || '')}</div>
+            </td>
+            <td>
+              <span style="display:inline-block; font-size:0.72rem; font-weight:700; padding:0.2rem 0.55rem; border-radius:6px; background:${isDraft ? 'rgba(245,158,11,0.15)' : 'rgba(16,185,129,0.15)'}; color:${isDraft ? '#fbbf24' : '#4ade80'};">
+                ${isDraft ? '📝 Draft' : '✅ Published'}
+              </span>
+            </td>
+            <td style="white-space:nowrap;">
+              <div class="toolbar-group">
+                <button class="btn-action-sec" style="padding:0.35rem 0.65rem; font-size:0.76rem;" onclick="viewArticleModal('${b.id}')">👁️ Read</button>
+                <button class="btn-action-sec" style="padding:0.35rem 0.65rem; font-size:0.76rem;" onclick="editArticle('${b.id}')">✏️ Edit</button>
+                <button class="btn-action-sec" style="padding:0.35rem 0.65rem; font-size:0.76rem; color:#fca5a5;" onclick="deleteArticle('${b.id}')">🗑️ Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function deleteArticle(id) {
+      if (!confirm('Are you sure you want to delete this article?')) return;
+      let list = getStoredBlogs();
+      list = list.filter(b => b.id !== id);
+      saveBlogs(list);
+      showToast('🗑️ Article deleted.');
+    }
+
+    /* ---------------- FULL READER MODAL ---------------- */
+    function viewArticleModal(id) {
+      const list = getStoredBlogs();
+      const b = list.find(item => item.id === id);
+      if (!b) return;
+
+      document.getElementById('modalCategoryBadge').textContent = `${categoryLabels[b.category] || b.category} • ${b.readTime || '6 min read'}`;
+      const modalBody = document.getElementById('modalArticleContent');
+
+      modalBody.innerHTML = `
+        <h1 style="font-size:1.85rem; color:#fff; font-weight:800; line-height:1.3; margin-bottom:0.75rem;">${escapeHtml(b.title)}</h1>
+        <div style="font-size:0.82rem; color:var(--blog-muted); padding-bottom:1rem; border-bottom:1px solid var(--blog-border); margin-bottom:1.5rem;">
+          ✍️ ${escapeHtml(b.author || '')} • 📅 ${escapeHtml(b.date || '')}
+        </div>
+        <p style="font-size:1.05rem; font-weight:600; color:#cbd5e1; line-height:1.6; margin-bottom:1.5rem; background:rgba(255,255,255,0.03); padding:1rem; border-radius:8px; border-left:3px solid var(--blog-cyan);">
+          ${escapeHtml(b.excerpt || '')}
+        </p>
+        <div style="line-height:1.75; font-size:0.95rem;">
+          ${markdownToHtml(b.content || '')}
+        </div>
+        <div style="margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--blog-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <a href="${b.linkUrl || 'services.html'}" target="_blank" class="btn-publish">${escapeHtml(b.linkText || 'Explore Service →')}</a>
+          <button class="btn-action-sec" onclick="editArticle('${b.id}'); closeReaderModal();">✏️ Edit this Article</button>
+        </div>
+      `;
+
+      document.getElementById('readerModal').style.display = 'flex';
+    }
+
+    function openFullReaderPreview() {
+      const title = document.getElementById('postTitle').value.trim() || 'Untitled Article Preview';
+      const cat = document.getElementById('postCategory').value;
+      const readTime = document.getElementById('postReadTime').value.trim() || '6 min read';
+      const author = document.getElementById('postAuthor').value.trim() || 'By Senior Growth Strategist';
+      const excerpt = document.getElementById('postExcerpt').value.trim() || '';
+      const content = document.getElementById('postContent').value.trim();
+      const linkText = document.getElementById('postLinkText').value.trim() || 'Read Strategy Guide →';
+      const linkUrl = document.getElementById('postLinkUrl').value;
+
+      document.getElementById('modalCategoryBadge').textContent = `${categoryLabels[cat] || cat} • ${readTime}`;
+      const modalBody = document.getElementById('modalArticleContent');
+
+      modalBody.innerHTML = `
+        <h1 style="font-size:1.85rem; color:#fff; font-weight:800; line-height:1.3; margin-bottom:0.75rem;">${escapeHtml(title)}</h1>
+        <div style="font-size:0.82rem; color:var(--blog-muted); padding-bottom:1rem; border-bottom:1px solid var(--blog-border); margin-bottom:1.5rem;">
+          ✍️ ${escapeHtml(author)} • 📅 Preview Mode
+        </div>
+        ${excerpt ? `<p style="font-size:1.05rem; font-weight:600; color:#cbd5e1; line-height:1.6; margin-bottom:1.5rem; background:rgba(255,255,255,0.03); padding:1rem; border-radius:8px; border-left:3px solid var(--blog-cyan);">${escapeHtml(excerpt)}</p>` : ''}
+        <div style="line-height:1.75; font-size:0.95rem;">
+          ${markdownToHtml(content)}
+        </div>
+        <div style="margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--blog-border);">
+          <a href="${linkUrl}" class="btn-publish">${escapeHtml(linkText)}</a>
+        </div>
+      `;
+
+      document.getElementById('readerModal').style.display = 'flex';
+    }
+
+    function closeReaderModal() {
+      document.getElementById('readerModal').style.display = 'none';
+    }
+
+    /* ---------------- TAB 3: BACKUP & STATIC CODE ---------------- */
+    function exportArticlesJSON() {
+      const list = getStoredBlogs();
+      const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' });
+      downloadBlob(blob, `digi_suru_blogs_backup_${todayISO()}.json`);
+      showToast('📥 Backup downloaded!');
+    }
+
+    function triggerImportJSON() {
+      document.getElementById('jsonFileInput').click();
+    }
+
+    function handleFileImport(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const parsed = JSON.parse(event.target.result);
+          if (Array.isArray(parsed)) {
+            saveBlogs(parsed);
+            showToast(`✅ Successfully imported ${parsed.length} articles!`);
+          } else {
+            alert('Invalid JSON file format. Must be an array of articles.');
+          }
+        } catch (err) {
+          alert('Error parsing JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetArticlesToDefaults() {
+      if (!confirm('Are you sure you want to restore the default 6 articles? Custom articles will be reset.')) return;
+      saveBlogs(DEFAULT_BLOGS);
+      showToast('↩️ Restored default 6 articles.');
+    }
+
+    function updateStaticHtmlPreview() {
+      const list = getStoredBlogs();
+      const html = list.map(b => `<!-- Article: ${b.title} -->
+<article class="blog-card" data-category="${b.category || 'all'}" style="display: flex; flex-direction: column;">
+  <div class="blog-card-meta">
+    <span class="blog-category-tag">${categoryLabels[b.category] || b.category}</span>
+    <span>• ${b.readTime || '6 min read'}</span>
+    <span>• ${b.date || 'Recent'}</span>
+  </div>
+  <h3>${escapeHtml(b.title)}</h3>
+  <p>${escapeHtml(b.excerpt || '')}</p>
+  <div style="font-size:0.84rem; color:var(--text-dark); font-weight:700; margin-top:auto; padding-top:1rem; border-top:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center;">
+    <span>${escapeHtml(b.author || 'By Digi Suru Strategist')}</span>
+    <a href="${b.linkUrl || 'services.html'}" style="color:var(--cyan-600); font-weight:800; text-decoration:none;">${escapeHtml(b.linkText || 'Read Article →')}</a>
+  </div>
+</article>`).join('\n\n');
+
+      document.getElementById('staticHtmlOutput').textContent = html;
+    }
+
+    function copyStaticHtmlCode() {
+      const txt = document.getElementById('staticHtmlOutput').textContent;
+      navigator.clipboard.writeText(txt).then(() => showToast('📋 Static HTML copied to clipboard!')).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('📋 Static HTML copied to clipboard!');
+      });
+    }
+
+    /* ---------------- PARSER & UTILITIES ---------------- */
+    function markdownToHtml(md) {
+      if (!md) return '';
+      let html = md
+        // Headings
+        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+        // Blockquotes
+        .replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>')
+        // Bold & Italic
+        .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/gim, '<em>$1</em>')
+        // Links
+        .replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2" target="_blank" style="color:var(--blog-cyan-light); font-weight:600;">$1</a>')
+        // Lists
+        .replace(/^\- (.*$)/gim, '<li>$1</li>')
+        // Paragraphs
+        .replace(/\n\n+/g, '</p><p>');
+
+      return `<p>${html}</p>`.replace(/<p><\/p>/g, '');
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.addEventListener('DOMContentLoaded', checkAuth);
+  </script>
+</body>
+</html>

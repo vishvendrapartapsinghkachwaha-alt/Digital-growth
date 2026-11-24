@@ -122,29 +122,78 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* --------------------------------------------------------------------------
-     5. BLOG CATEGORY FILTERING
+     5. BLOG ENGINE: DYNAMIC BLOG RENDERING & CATEGORY FILTERING
      -------------------------------------------------------------------------- */
+  const blogGrid = document.querySelector('.blog-grid');
   const filterButtons = document.querySelectorAll('.blog-filter-btn');
-  const blogCards = document.querySelectorAll('.blog-card');
 
-  if (filterButtons.length > 0 && blogCards.length > 0) {
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
+  function renderDynamicBlogs() {
+    try {
+      const stored = localStorage.getItem('digiSuruBlogs');
+      if (stored && blogGrid) {
+        const blogs = JSON.parse(stored);
+        if (Array.isArray(blogs) && blogs.length > 0) {
+          const catMap = {
+            'seo': 'SEO',
+            'google-ads': 'Google Ads',
+            'social': 'Social Media',
+            'cro': 'Website Growth',
+            'lead-gen': 'Lead Generation',
+            'content': 'Content Marketing'
+          };
 
-        const selectedFilter = btn.getAttribute('data-filter');
+          blogGrid.innerHTML = blogs.map((b) => {
+            const catLabel = catMap[b.category] || b.category || 'Growth';
+            const linkUrl = b.linkUrl || 'services.html';
+            const linkText = b.linkText || 'Read Strategy Guide →';
 
-        blogCards.forEach((card) => {
-          const cardCategory = card.getAttribute('data-category');
-          if (selectedFilter === 'all' || cardCategory === selectedFilter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
+            return `
+              <article class="blog-card" data-category="${b.category || 'all'}" style="display: flex; flex-direction: column;">
+                <div class="blog-card-meta">
+                  <span class="blog-category-tag">${catLabel}</span>
+                  <span>• ${b.readTime || '6 min read'}</span>
+                  <span>• ${b.date || 'Recent'}</span>
+                </div>
+                <h3>${b.title}</h3>
+                <p>${b.excerpt || ''}</p>
+                <div style="font-size:0.84rem; color:var(--text-dark); font-weight:700; margin-top:auto; padding-top:1rem; border-top:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center;">
+                  <span>${b.author || 'By Digi Suru Strategist'}</span>
+                  <a href="${linkUrl}" style="color:var(--cyan-600); font-weight:800; text-decoration:none;">${linkText}</a>
+                </div>
+              </article>
+            `;
+          }).join('');
+        }
+      }
+    } catch (err) {
+      console.error('Error rendering dynamic blogs:', err);
+    }
+  }
+
+  renderDynamicBlogs();
+
+  if (filterButtons.length > 0) {
+    const bindFilterClick = () => {
+      const currentCards = document.querySelectorAll('.blog-card');
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const selectedFilter = btn.getAttribute('data-filter');
+
+          currentCards.forEach((card) => {
+            const cardCategory = card.getAttribute('data-category');
+            if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
         });
       });
-    });
+    };
+    bindFilterClick();
   }
 
   /* --------------------------------------------------------------------------
