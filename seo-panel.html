@@ -2100,11 +2100,57 @@ ${urlsXml}
 </urlset>`;
 
       document.getElementById('robotsOutput').textContent =
-`User-agent: *
+`# ==============================================================================
+# Robots.txt for Digi Suru (RFC 9309 / Google Search Central Guidelines)
+# ==============================================================================
+
+User-agent: *
+
+# 1. Private Owner Portals & Administration Panels (Confidential)
 Disallow: /admin.html
 Disallow: /secret.html
 Disallow: /seo-panel.html
+Disallow: /blog-panel.html
+Disallow: /*admin.html
+Disallow: /*secret.html
+Disallow: /*seo-panel.html
+Disallow: /*blog-panel.html
+Disallow: /Digital-growth/admin.html
+Disallow: /Digital-growth/secret.html
+Disallow: /Digital-growth/seo-panel.html
+Disallow: /Digital-growth/blog-panel.html
+
+# 2. Binary Executables, Source Scripts, & Zip Archives
+Disallow: /*.bat$
+Disallow: /*.ps1$
+Disallow: /*.exe$
+Disallow: /*.zip$
+Disallow: /*.sh$
+Disallow: /*.json$
+
+# 3. Internal System Directories & Repositories
+Disallow: /.git/
+Disallow: /.agents/
+Disallow: /git/
+Disallow: /scratch/
+Disallow: /.gemini/
+Disallow: /.github/
+
+# 4. Explicitly Allow Critical Assets for Search Engines
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.svg$
+Allow: /*.webp$
+Allow: /*.ico$
+Allow: /*.woff$
+Allow: /*.woff2$
+
+# 5. Allow All Public Marketing Pages & Services
 Allow: /
+Allow: /services/
 
 Sitemap: ${BASE_URL}sitemap.xml`;
     }
