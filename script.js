@@ -131,8 +131,23 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const stored = localStorage.getItem('digiSuruBlogs');
       if (stored && blogGrid) {
-        const blogs = JSON.parse(stored);
+        let blogs = JSON.parse(stored);
         if (Array.isArray(blogs) && blogs.length > 0) {
+          if (!blogs.some(b => b.linkUrl === 'digital-marketing-guide.html' || b.id === 'blog_guide_dm')) {
+            blogs.unshift({
+              id: 'blog_guide_dm',
+              title: 'Digital Marketing: A Complete Guide to Online Growth, Strategies, Tools and Careers',
+              category: 'content',
+              readTime: '12 min read',
+              date: 'November 2026',
+              author: 'By Digi Suru Editorial & Strategy Team',
+              linkUrl: 'digital-marketing-guide.html',
+              linkText: 'Read Complete Guide →',
+              status: 'published',
+              excerpt: 'Master SEO, Content Marketing, Social Media, Paid Ads, and Email Automation with practical 7-step lead growth blueprints, real coaching institute case study, career path insights, and FAQ handbook.'
+            });
+            try { localStorage.setItem('digiSuruBlogs', JSON.stringify(blogs)); } catch(e){}
+          }
           const catMap = {
             'seo': 'SEO',
             'google-ads': 'Google Ads',

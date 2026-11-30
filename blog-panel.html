@@ -1023,8 +1023,42 @@
     const PIN_STORAGE_KEY = 'digiSuruAdminPin';
     const BLOG_STORAGE_KEY = 'digiSuruBlogs';
 
-    // Curated default 6 strategic marketing articles
+    // Curated default strategic marketing articles
     const DEFAULT_BLOGS = [
+      {
+        id: 'blog_guide_dm',
+        title: 'Digital Marketing: A Complete Guide to Online Growth, Strategies, Tools and Careers',
+        category: 'content',
+        readTime: '12 min read',
+        date: 'November 2026',
+        author: 'By Digi Suru Editorial & Strategy Team',
+        linkUrl: 'digital-marketing-guide.html',
+        linkText: 'Read Complete Guide →',
+        status: 'published',
+        excerpt: 'Master SEO, Content Marketing, Social Media, Paid Ads, and Email Automation with practical 7-step lead growth blueprints, real coaching institute case study, career path insights, and FAQ handbook.',
+        content: `## Digital Marketing: A Complete Guide to Online Growth, Strategies, Tools and Careers
+
+In today's digital landscape, businesses must go beyond vanity metrics and build systematic customer acquisition funnels.
+
+### Core Disciplines Covered:
+1. Search Engine Optimization (SEO) & Technical Authority
+2. High-Intent Content Marketing Frameworks
+3. Organic & Paid Social Media Systems
+4. High-Conversion Paid Search & Meta Advertising
+5. Automated Email Lead Nurturing & Drip Workflows
+6. Strategic Affiliate & Partner Marketing
+
+### 7-Step Action Plan to Grow Traffic & Qualified Leads:
+- **Step 1**: Conduct technical SEO audits and fix Core Web Vitals.
+- **Step 2**: Create high-intent commercial content pillars.
+- **Step 3**: Launch localized and hyper-targeted search ads.
+- **Step 4**: Deploy retargeting funnels across Meta and LinkedIn.
+- **Step 5**: Build gated lead magnets with automated email sequences.
+- **Step 6**: Install conversion tracking across GA4, GTM, and Meta Pixel.
+- **Step 7**: Continuously optimize conversion rates (CRO) using split tests.
+
+*Full live standalone interactive guide is published at: digital-marketing-guide.html*`
+      },
       {
         id: 'blog_1',
         title: 'Why 90% of B2B Keywords Drive Zero Pipeline (And How to Fix It)',
@@ -1193,7 +1227,12 @@ Google no longer ranks individual standalone pages. It evaluates whether your do
           localStorage.setItem(BLOG_STORAGE_KEY, JSON.stringify(DEFAULT_BLOGS));
           return [...DEFAULT_BLOGS];
         }
-        return JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && !parsed.some(b => b.id === 'blog_guide_dm')) {
+          parsed.unshift(DEFAULT_BLOGS[0]);
+          localStorage.setItem(BLOG_STORAGE_KEY, JSON.stringify(parsed));
+        }
+        return parsed;
       } catch (err) {
         return [...DEFAULT_BLOGS];
       }

@@ -57,6 +57,7 @@ Allow: /services.html
 Allow: /case-studies.html
 Allow: /pricing.html
 Allow: /blog.html
+Allow: /digital-marketing-guide.html
 Allow: /faq.html
 Allow: /contact.html
 Allow: /privacy-policy.html
