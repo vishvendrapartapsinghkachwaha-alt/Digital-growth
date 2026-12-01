@@ -790,6 +790,7 @@
         <button class="portal-tab-btn active" onclick="switchTab('writer', this)">✍️ Write & Publish Article</button>
         <button class="portal-tab-btn" onclick="switchTab('manage', this)">📋 All Articles Management</button>
         <button class="portal-tab-btn" onclick="switchTab('backup', this)">💾 Backup, Export & Embed Code</button>
+        <button class="portal-tab-btn" onclick="switchTab('github', this); populateGitHubArticleSelect();">🚀 Go Live (GitHub Publish)</button>
       </div>
 
       <!-- ======================================================================
@@ -802,6 +803,7 @@
             <div class="toolbar-group">
               <button class="btn-action-sec" onclick="resetEditor()">↩️ Clear / New</button>
               <button class="btn-action-sec" onclick="openFullReaderPreview()">👁️ Full Reader Preview</button>
+              <button class="btn-action-sec" style="color:#38bdf8; border-color:rgba(14,165,233,0.4);" onclick="downloadCurrentAsSeoHtml()">🌐 Download SEO Page (.html)</button>
               <button class="btn-action-sec" style="color:#fbbf24;" onclick="saveArticleDraft()">💾 Save Draft</button>
               <button class="btn-publish" onclick="publishCurrentArticle()">🚀 Publish to Website</button>
             </div>
@@ -847,6 +849,8 @@
                   <div>
                     <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--blog-muted); margin-bottom:0.35rem;">Card Link Target URL</label>
                     <select id="postLinkUrl" class="editor-select" style="width:100%;" onchange="autoFillLinkText(this.value); updateLivePreview();">
+                      <option value="#read-article" selected>📖 Built-in Full Article Reader (Opens on blog.html)</option>
+                      <option value="digital-marketing-guide.html">digital-marketing-guide.html (Master Guide)</option>
                       <option value="services/seo.html">services/seo.html (SEO Services)</option>
                       <option value="services/google-ads.html">services/google-ads.html (Google Ads)</option>
                       <option value="services/web-design.html">services/web-design.html (Web Design & CRO)</option>
@@ -860,7 +864,7 @@
 
                   <div>
                     <label style="display:block; font-size:0.78rem; font-weight:700; color:var(--blog-muted); margin-bottom:0.35rem;">Link Button Anchor Text</label>
-                    <input type="text" id="postLinkText" class="editor-input" style="width:100%;" value="Explore SEO Services →" oninput="updateLivePreview()" />
+                    <input type="text" id="postLinkText" class="editor-input" style="width:100%;" value="Read Full Article →" oninput="updateLivePreview()" />
                   </div>
                 </div>
 
@@ -976,7 +980,7 @@
               <p style="font-size:0.84rem; color:var(--blog-muted); line-height:1.6; margin-bottom:1rem;">
                 Download your full blog library as a structured JSON backup. You can restore your articles on any device or computer.
               </p>
-              <button class="btn-action-sec" style="color:#fca5a5;" onclick="resetArticlesToDefaults()">↩️ Reset All to Default 6 Articles</button>
+              <button class="btn-action-sec" style="color:#fca5a5;" onclick="resetArticlesToDefaults()">↩️ Reset All to Default 7 Articles</button>
             </div>
           </div>
 
@@ -995,6 +999,53 @@
             </div>
           </div>
 
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           TAB 4: DIRECT GITHUB PAGES LIVE PUBLISHER
+           ====================================================================== -->
+      <section id="tab-github" class="tab-pane">
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title">🚀 Publish Any Blog Live to GitHub Pages (For All Visitors)</h2>
+            <span style="font-size:0.78rem; color:#4ade80; font-weight:700;">Repo: vishvendrapartapsinghkachwaha-alt/Digital-growth</span>
+          </div>
+          <div class="panel-body">
+            <div style="background:rgba(14,165,233,0.1); border:1px solid rgba(14,165,233,0.3); border-radius:10px; padding:1rem 1.25rem; margin-bottom:1.5rem; font-size:0.86rem; line-height:1.6; color:#bae6fd;">
+              <strong>Kaise Kaam Karta Hai:</strong><br>
+              1) Jab aap Tab 1 me <em>"Publish to Website"</em> dabate hain, blog turant aapke browser ke <code>blog.html</code> me live ho jata hai.<br>
+              2) Duniya bhar ke saare visitors aur Google par live karne ke liye, ya to <strong>GitHub Token</strong> daalkar neeche se 1-Click Live Push karein, ya Tab 1/2 se <code>.html</code> page download karke <code>1-CLICK-PUSH-TO-GITHUB.bat</code> chalayein.
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem; margin-bottom:1.25rem;">
+              <div>
+                <label style="display:block; font-size:0.8rem; font-weight:700; color:#e2e8f0; margin-bottom:0.4rem;">Select Article to Push Live *</label>
+                <select id="ghArticleSelect" class="editor-select" style="width:100%;" onchange="updateGhSlugPreview()"></select>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.8rem; font-weight:700; color:#e2e8f0; margin-bottom:0.4rem;">Page Filename (.html slug) *</label>
+                <input type="text" id="ghSlugInput" class="editor-input" style="width:100%; font-family:'JetBrains Mono',monospace;" placeholder="my-new-blog-post.html" />
+              </div>
+            </div>
+
+            <div style="margin-bottom:1.25rem;">
+              <label style="display:block; font-size:0.8rem; font-weight:700; color:#e2e8f0; margin-bottom:0.4rem;">
+                GitHub Personal Access Token (<code>repo</code> scope — stored only in your browser)
+              </label>
+              <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                <input type="password" id="ghTokenInput" class="editor-input" style="flex:1; min-width:260px; font-family:'JetBrains Mono',monospace;" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+                <button type="button" class="btn-action-sec" onclick="saveGhToken()">💾 Save Token in Browser</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:0.85rem; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn-publish" onclick="publishArticleToGitHub()" id="ghPublishBtn">🚀 Push Standalone SEO Page Live to GitHub</button>
+              <button type="button" class="btn-action-sec" onclick="downloadSelectedGhArticleHtml()">🌐 Download This .html File Instead</button>
+            </div>
+
+            <div id="ghPublishStatus" style="margin-top:1.25rem; font-size:0.85rem; color:var(--blog-muted); white-space:pre-wrap; font-family:'JetBrains Mono',monospace;"></div>
+          </div>
         </div>
       </section>
 
@@ -1284,6 +1335,8 @@ Google no longer ranks individual standalone pages. It evaluates whether your do
 
     function autoFillLinkText(url) {
       const map = {
+        '#read-article': 'Read Full Article →',
+        'digital-marketing-guide.html': 'Read Complete Guide →',
         'services/seo.html': 'Explore SEO Services →',
         'services/google-ads.html': 'Explore Google Ads →',
         'services/web-design.html': 'Explore Web Design & CRO →',
@@ -1420,8 +1473,8 @@ Google no longer ranks individual standalone pages. It evaluates whether your do
       document.getElementById('postCategory').value = 'seo';
       document.getElementById('postReadTime').value = '7 min read';
       document.getElementById('postAuthor').value = 'By Senior Growth Strategist';
-      document.getElementById('postLinkUrl').value = 'services/seo.html';
-      document.getElementById('postLinkText').value = 'Explore SEO Services →';
+      document.getElementById('postLinkUrl').value = '#read-article';
+      document.getElementById('postLinkText').value = 'Read Full Article →';
       document.getElementById('postExcerpt').value = '';
       document.getElementById('postContent').value = '';
       updateLivePreview();
@@ -1438,8 +1491,19 @@ Google no longer ranks individual standalone pages. It evaluates whether your do
       document.getElementById('postCategory').value = article.category || 'seo';
       document.getElementById('postReadTime').value = article.readTime || '6 min read';
       document.getElementById('postAuthor').value = article.author || 'By Digi Suru Strategist';
-      document.getElementById('postLinkUrl').value = article.linkUrl || 'services/seo.html';
-      document.getElementById('postLinkText').value = article.linkText || 'Read Strategy Guide →';
+
+      const urlSelect = document.getElementById('postLinkUrl');
+      const targetUrl = article.linkUrl || '#read-article';
+      const hasOption = Array.from(urlSelect.options).some(o => o.value === targetUrl);
+      if (!hasOption) {
+        const opt = document.createElement('option');
+        opt.value = targetUrl;
+        opt.textContent = targetUrl + ' (Custom Page)';
+        urlSelect.appendChild(opt);
+      }
+      urlSelect.value = targetUrl;
+
+      document.getElementById('postLinkText').value = article.linkText || 'Read Full Article →';
       document.getElementById('postExcerpt').value = article.excerpt || '';
       document.getElementById('postContent').value = article.content || '';
 
@@ -1502,6 +1566,7 @@ Google no longer ranks individual standalone pages. It evaluates whether your do
               <div class="toolbar-group">
                 <button class="btn-action-sec" style="padding:0.35rem 0.65rem; font-size:0.76rem;" onclick="viewArticleModal('${b.id}')">👁️ Read</button>
                 <button class="btn-action-sec" style="padding:0.35rem 0.65rem; font-size:0.76rem;" onclick="editArticle('${b.id}')">✏️ Edit</button>
+                <button class="btn-action-sec" style="padding:0.35rem 0.65rem; font-size:0.76rem; color:#38bdf8;" onclick="downloadArticleAsSeoHtml('${b.id}')" title="Download standalone SEO HTML page">🌐 .HTML</button>
                 <button class="btn-action-sec" style="padding:0.35rem 0.65rem; font-size:0.76rem; color:#fca5a5;" onclick="deleteArticle('${b.id}')">🗑️ Delete</button>
               </div>
             </td>
@@ -1539,8 +1604,11 @@ Google no longer ranks individual standalone pages. It evaluates whether your do
           ${markdownToHtml(b.content || '')}
         </div>
         <div style="margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--blog-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-          <a href="${b.linkUrl || 'services.html'}" target="_blank" class="btn-publish">${escapeHtml(b.linkText || 'Explore Service →')}</a>
-          <button class="btn-action-sec" onclick="editArticle('${b.id}'); closeReaderModal();">✏️ Edit this Article</button>
+          <a href="${(!b.linkUrl || b.linkUrl === '#read-article') ? 'blog.html' : escapeHtml(b.linkUrl)}" target="_blank" class="btn-publish">${(!b.linkUrl || b.linkUrl === '#read-article') ? '🌐 View on Blog Hub →' : escapeHtml(b.linkText || 'Explore Service →')}</a>
+          <div class="toolbar-group">
+            <button class="btn-action-sec" style="color:#38bdf8;" onclick="downloadArticleAsSeoHtml('${b.id}')">🌐 Download SEO .html</button>
+            <button class="btn-action-sec" onclick="editArticle('${b.id}'); closeReaderModal();">✏️ Edit this Article</button>
+          </div>
         </div>
       `;
 
@@ -1615,9 +1683,9 @@ Google no longer ranks individual standalone pages. It evaluates whether your do
     }
 
     function resetArticlesToDefaults() {
-      if (!confirm('Are you sure you want to restore the default 6 articles? Custom articles will be reset.')) return;
+      if (!confirm('Are you sure you want to restore the default 7 articles? Custom articles will be reset.')) return;
       saveBlogs(DEFAULT_BLOGS);
-      showToast('↩️ Restored default 6 articles.');
+      showToast('↩️ Restored default 7 articles.');
     }
 
     function updateStaticHtmlPreview() {
@@ -1653,20 +1721,419 @@ Google no longer ranks individual standalone pages. It evaluates whether your do
       });
     }
 
+    /* ---------------- STANDALONE SEO PAGE & GITHUB LIVE PUBLISHER ---------------- */
+    const GH_OWNER = 'vishvendrapartapsinghkachwaha-alt';
+    const GH_REPO = 'Digital-growth';
+    const GH_TOKEN_KEY = 'digiSuruGhToken';
+
+    function slugifyTitle(title, fallbackId) {
+      const clean = String(title || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .trim()
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .slice(0, 64);
+      const base = clean || ('article-' + (fallbackId || Date.now()));
+      return base.endsWith('.html') ? base : (base + '.html');
+    }
+
+    function markdownToLightHtml(md) {
+      if (!md) return '<p>Full article content.</p>';
+      const safe = escapeHtml(md);
+      const lines = safe.split(/\r?\n/);
+      let out = '';
+      let inList = false;
+      const inline = (t) => t
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/\[(.*?)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1<\/a>');
+
+      for (let i = 0; i < lines.length; i++) {
+        const l = lines[i].trim();
+        if (!l) {
+          if (inList) { out += '</ul>'; inList = false; }
+          continue;
+        }
+        if (l.startsWith('### ')) {
+          if (inList) { out += '</ul>'; inList = false; }
+          out += `<h3>${inline(l.slice(4))}</h3>`;
+        } else if (l.startsWith('## ')) {
+          if (inList) { out += '</ul>'; inList = false; }
+          out += `<h2>${inline(l.slice(3))}</h2>`;
+        } else if (l.startsWith('&gt; ')) {
+          if (inList) { out += '</ul>'; inList = false; }
+          out += `<blockquote class="callout-box">${inline(l.slice(5))}</blockquote>`;
+        } else if (l.startsWith('- ') || l.startsWith('* ')) {
+          if (!inList) { out += '<ul>'; inList = true; }
+          out += `<li>${inline(l.slice(2))}</li>`;
+        } else {
+          if (inList) { out += '</ul>'; inList = false; }
+          out += `<p>${inline(l)}</p>`;
+        }
+      }
+      if (inList) out += '</ul>';
+      return out;
+    }
+
+    function buildStandaloneSeoPageHtml(article, slugFilename) {
+      const catLabel = categoryLabels[article.category] || article.category || 'Digital Marketing';
+      const titleText = escapeHtml(article.title);
+      const descText = escapeHtml((article.excerpt || article.title || '').slice(0, 158));
+      const authorText = escapeHtml(article.author || 'Digi Suru Strategy Team');
+      const dateText = escapeHtml(article.date || 'Recent');
+      const readTimeText = escapeHtml(article.readTime || '7 min read');
+      const canonical = `https://${GH_OWNER}.github.io/${GH_REPO}/${slugFilename}`;
+      const schemaJson = JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": article.title,
+            "description": article.excerpt || article.title,
+            "url": canonical,
+            "datePublished": todayISO(),
+            "dateModified": todayISO(),
+            "author": { "@type": "Person", "name": (article.author || 'Digi Suru Strategy Team').replace(/^By\s+/i, '') },
+            "publisher": { "@type": "Organization", "name": "Digi Suru", "url": `https://${GH_OWNER}.github.io/${GH_REPO}/` }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": `https://${GH_OWNER}.github.io/${GH_REPO}/` },
+              { "@type": "ListItem", "position": 2, "name": "Blog", "item": `https://${GH_OWNER}.github.io/${GH_REPO}/blog.html` },
+              { "@type": "ListItem", "position": 3, "name": article.title, "item": canonical }
+            ]
+          }
+        ]
+      }, null, 2);
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <title>${titleText} | Digi Suru</title>
+  <meta name="description" content="${descText}" />
+  <link rel="canonical" href="${canonical}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="${titleText} | Digi Suru" />
+  <meta property="og:description" content="${descText}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:site_name" content="Digi Suru" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${titleText} | Digi Suru" />
+  <meta name="twitter:description" content="${descText}" />
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TPZTNQSD');<\/script>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+  (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','929972999979306');fbq('track','PageView');
+  <\/script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=929972999979306&ev=PageView&noscript=1"/></noscript>
+
+  <script type="application/ld+json">
+${schemaJson}
+  <\/script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .article-shell{max-width:840px;margin:0 auto;padding:3rem 1.25rem}
+    .article-body h2{color:#0a192f;font-size:1.55rem;font-weight:800;margin:2rem 0 .85rem;border-bottom:2px solid #e2e8f0;padding-bottom:.45rem}
+    .article-body h3{color:#0f172a;font-size:1.22rem;font-weight:700;margin:1.5rem 0 .6rem}
+    .article-body p{color:#334155;font-size:1.05rem;line-height:1.78;margin-bottom:1.15rem}
+    .article-body ul{margin:1rem 0 1.4rem 1.5rem;color:#334155;line-height:1.75}
+    .article-body li{margin-bottom:.45rem}
+    .callout-box{border-left:4px solid #0ea5e9;background:#f0f9ff;color:#0c4a6e;padding:1rem 1.35rem;border-radius:0 10px 10px 0;margin:1.5rem 0;font-weight:600}
+  </style>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TPZTNQSD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></span>
+        <span class="logo-text">Digi <span>Suru</span></span>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="case-studies.html" class="nav-link">Case Studies</a></li>
+          <li><a href="blog.html" class="nav-link active">Blog</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-cta-box"><a href="contact.html" class="btn btn-primary btn-sm">Get a Free Strategy Call</a></div>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger-bar"></span><span class="hamburger-bar"></span><span class="hamburger-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero-subpage">
+    <div class="container container-narrow">
+      <nav class="breadcrumbs-bar" aria-label="Breadcrumbs">
+        <a href="index.html">Home</a><span class="breadcrumb-separator">/</span>
+        <a href="blog.html">Blog</a><span class="breadcrumb-separator">/</span>
+        <span style="color:var(--text-white);">${escapeHtml(catLabel)}</span>
+      </nav>
+      <div class="section-badge">${escapeHtml(catLabel)} • ${readTimeText}</div>
+      <h1 class="hero-headline" style="font-size:2.4rem;margin-bottom:1rem;">${titleText}</h1>
+      <p class="hero-lead" style="margin:0 auto;">${authorText} • ${dateText}</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <article class="article-shell">
+      ${article.excerpt ? `<p style="font-size:1.15rem;font-weight:600;color:#0f172a;background:#f8fafc;border-left:4px solid #0ea5e9;padding:1.1rem 1.35rem;border-radius:0 10px 10px 0;margin-bottom:2rem;line-height:1.65;">${escapeHtml(article.excerpt)}</p>` : ''}
+      <div class="article-body">
+        ${markdownToLightHtml(article.content)}
+      </div>
+      <div style="margin-top:3rem;padding:2rem;background:#0a192f;color:#fff;border-radius:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <h3 style="margin:0 0 .35rem;color:#fff;">Need Help Scaling Your Digital Growth?</h3>
+          <p style="margin:0;color:#94a3b8;font-size:.92rem;">Book a free 30-minute strategy session with Digi Suru.</p>
+        </div>
+        <a href="contact.html" class="btn btn-primary">Get Free Strategy Call →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-legal-bar">
+        <div class="footer-legal-inner">
+          <div>© 2026 Digi Suru. All rights reserved.</div>
+          <nav class="footer-legal-nav"><a href="blog.html">Back to Blog</a><a href="privacy-policy.html">Privacy Policy</a><a href="sitemap.xml">Sitemap</a></nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"><\/script>
+</body>
+</html>`;
+    }
+
+    function downloadCurrentAsSeoHtml() {
+      const title = document.getElementById('postTitle').value.trim();
+      if (!title) {
+        alert('Please enter an article title first!');
+        document.getElementById('postTitle').focus();
+        return;
+      }
+      const article = {
+        id: document.getElementById('editArticleId').value || ('blog_' + Date.now()),
+        title,
+        category: document.getElementById('postCategory').value,
+        readTime: document.getElementById('postReadTime').value.trim() || '6 min read',
+        author: document.getElementById('postAuthor').value.trim() || 'By Digi Suru Strategist',
+        date: todayISO(),
+        excerpt: document.getElementById('postExcerpt').value.trim(),
+        content: document.getElementById('postContent').value.trim()
+      };
+      const slug = slugifyTitle(title, article.id);
+      const html = buildStandaloneSeoPageHtml(article, slug);
+      downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), slug);
+      showToast('🌐 Downloaded SEO Page: ' + slug);
+    }
+
+    function downloadArticleAsSeoHtml(id) {
+      const list = getStoredBlogs();
+      const article = list.find(b => b.id === id);
+      if (!article) return;
+      const slug = (article.linkUrl && article.linkUrl.endsWith('.html') && !article.linkUrl.startsWith('services/'))
+        ? article.linkUrl
+        : slugifyTitle(article.title, article.id);
+      const html = buildStandaloneSeoPageHtml(article, slug);
+      downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), slug);
+      showToast('🌐 Downloaded SEO Page: ' + slug);
+    }
+
+    function populateGitHubArticleSelect() {
+      const list = getStoredBlogs();
+      const sel = document.getElementById('ghArticleSelect');
+      if (!sel) return;
+      sel.innerHTML = list.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)}</option>`).join('');
+      const savedToken = localStorage.getItem(GH_TOKEN_KEY);
+      if (savedToken) document.getElementById('ghTokenInput').value = savedToken;
+      updateGhSlugPreview();
+    }
+
+    function updateGhSlugPreview() {
+      const id = document.getElementById('ghArticleSelect').value;
+      const list = getStoredBlogs();
+      const b = list.find(x => x.id === id);
+      if (!b) return;
+      const slug = (b.linkUrl && b.linkUrl.endsWith('.html') && !b.linkUrl.startsWith('services/'))
+        ? b.linkUrl
+        : slugifyTitle(b.title, b.id);
+      document.getElementById('ghSlugInput').value = slug;
+    }
+
+    function saveGhToken() {
+      const tok = document.getElementById('ghTokenInput').value.trim();
+      if (!tok) { alert('Please paste your GitHub Personal Access Token.'); return; }
+      localStorage.setItem(GH_TOKEN_KEY, tok);
+      showToast('🔑 GitHub token saved in this browser.');
+    }
+
+    function downloadSelectedGhArticleHtml() {
+      const id = document.getElementById('ghArticleSelect').value;
+      if (id) downloadArticleAsSeoHtml(id);
+    }
+
+    async function githubGetFile(path, token) {
+      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${path}`, {
+        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+      });
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`GitHub read failed (${res.status}) for ${path}`);
+      return await res.json();
+    }
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function fromBase64Utf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function githubPutFile(path, content, message, token, sha) {
+      const body = { message, content: toBase64Utf8(content), branch: 'main' };
+      if (sha) body.sha = sha;
+      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${path}`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub write failed (${res.status}) for ${path}`);
+      }
+      return await res.json();
+    }
+
+    async function publishArticleToGitHub() {
+      const token = (document.getElementById('ghTokenInput').value || localStorage.getItem(GH_TOKEN_KEY) || '').trim();
+      const statusBox = document.getElementById('ghPublishStatus');
+      const btn = document.getElementById('ghPublishBtn');
+      const id = document.getElementById('ghArticleSelect').value;
+      let slug = (document.getElementById('ghSlugInput').value || '').trim().replace(/^\/+/, '');
+
+      if (!token) {
+        alert('Please enter your GitHub Personal Access Token first.');
+        return;
+      }
+      if (!slug || !slug.endsWith('.html')) slug = (slug || 'blog-post') + '.html';
+
+      const list = getStoredBlogs();
+      const article = list.find(b => b.id === id);
+      if (!article) { alert('Article not found!'); return; }
+
+      btn.disabled = true;
+      statusBox.style.color = '#38bdf8';
+      statusBox.textContent = `⏳ Step 1/3: Uploading ${slug} to GitHub...`;
+
+      try {
+        localStorage.setItem(GH_TOKEN_KEY, token);
+        const pageHtml = buildStandaloneSeoPageHtml(article, slug);
+        const existingPage = await githubGetFile(slug, token);
+        await githubPutFile(slug, pageHtml, `Publish blog article: ${article.title}`, token, existingPage ? existingPage.sha : undefined);
+
+        statusBox.textContent += `\n✅ Uploaded ${slug}\n⏳ Step 2/3: Linking article card inside blog.html...`;
+        const blogIndexFile = await githubGetFile('blog.html', token);
+        if (blogIndexFile && blogIndexFile.content) {
+          let blogHtml = fromBase64Utf8(blogIndexFile.content);
+          if (!blogHtml.includes(`href="${slug}"`)) {
+            const catLabel = categoryLabels[article.category] || article.category || 'Growth';
+            const cardHtml = `
+        <!-- Published from Blog Studio: ${escapeHtml(article.title)} -->
+        <article class="blog-card" data-category="${escapeHtml(article.category || 'content')}" style="display: flex; flex-direction: column;">
+          <div class="blog-card-meta">
+            <span class="blog-category-tag">${escapeHtml(catLabel)}</span>
+            <span>• ${escapeHtml(article.readTime || '6 min read')}</span>
+            <span>• ${escapeHtml(article.date || todayISO())}</span>
+          </div>
+          <h3><a href="${slug}" style="color:inherit;text-decoration:none;">${escapeHtml(article.title)}</a></h3>
+          <p>${escapeHtml(article.excerpt || '')}</p>
+          <div style="font-size:0.84rem; color:var(--text-dark); font-weight:700; margin-top:auto; padding-top:1rem; border-top:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center;">
+            <span>${escapeHtml(article.author || 'By Digi Suru Strategist')}</span>
+            <a href="${slug}" style="color:var(--cyan-600); font-weight:800; text-decoration:none;">Read Full Article →</a>
+          </div>
+        </article>`;
+            blogHtml = blogHtml.replace('<!-- Article 1: SEO -->', cardHtml + '\n\n        <!-- Article 1: SEO -->');
+            await githubPutFile('blog.html', blogHtml, `Link ${slug} on blog.html`, token, blogIndexFile.sha);
+          }
+        }
+
+        statusBox.textContent += `\n✅ Linked on blog.html\n⏳ Step 3/3: Adding ${slug} to sitemap.xml...`;
+        const sitemapFile = await githubGetFile('sitemap.xml', token);
+        if (sitemapFile && sitemapFile.content) {
+          let xml = fromBase64Utf8(sitemapFile.content);
+          const locUrl = `https://${GH_OWNER}.github.io/${GH_REPO}/${slug}`;
+          if (!xml.includes(locUrl)) {
+            const entry = `  <url>\n    <loc>${locUrl}</loc>\n    <lastmod>${todayISO()}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>`;
+            xml = xml.replace('</urlset>', entry);
+            await githubPutFile('sitemap.xml', xml, `Add ${slug} to sitemap.xml`, token, sitemapFile.sha);
+          }
+        }
+
+        article.linkUrl = slug;
+        article.status = 'published';
+        saveBlogs(list);
+
+        statusBox.style.color = '#4ade80';
+        statusBox.textContent += `\n\n🎉 SUCCESS! Live within ~60s at:\nhttps://${GH_OWNER}.github.io/${GH_REPO}/${slug}`;
+        showToast('🚀 Article pushed LIVE to GitHub Pages!');
+      } catch (err) {
+        statusBox.style.color = '#fca5a5';
+        statusBox.textContent += `\n❌ Error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     /* ---------------- PARSER & UTILITIES ---------------- */
     function markdownToHtml(md) {
       if (!md) return '';
-      let html = md
+      let html = escapeHtml(md)
         // Headings
         .replace(/^### (.*$)/gim, '<h3>$1</h3>')
         .replace(/^## (.*$)/gim, '<h2>$1</h2>')
         // Blockquotes
-        .replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>')
+        .replace(/^&gt; (.*$)/gim, '<blockquote>$1</blockquote>')
         // Bold & Italic
         .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
         .replace(/\*(.*?)\*/gim, '<em>$1</em>')
         // Links
-        .replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2" target="_blank" style="color:var(--blog-cyan-light); font-weight:600;">$1</a>')
+        .replace(/\[(.*?)\]\((https?:\/\/[^\s)]+)\)/gim, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--blog-cyan-light); font-weight:600;">$1<\/a>')
         // Lists
         .replace(/^\- (.*$)/gim, '<li>$1</li>')
         // Paragraphs

@@ -127,6 +127,130 @@ document.addEventListener('DOMContentLoaded', () => {
   const blogGrid = document.querySelector('.blog-grid');
   const filterButtons = document.querySelectorAll('.blog-filter-btn');
 
+  function escapeBlogHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function renderBlogMarkdown(md) {
+    if (!md) return '<p>Full article content coming soon.</p>';
+    const safe = escapeBlogHtml(md);
+    const lines = safe.split(/\r?\n/);
+    let html = '';
+    let inList = false;
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) {
+        if (inList) { html += '</ul>'; inList = false; }
+        continue;
+      }
+      if (line.startsWith('### ')) {
+        if (inList) { html += '</ul>'; inList = false; }
+        html += `<h3 style="color:#0f172a;font-size:1.22rem;font-weight:700;margin:1.35rem 0 0.6rem;">${formatInlineMd(line.slice(4))}</h3>`;
+      } else if (line.startsWith('## ')) {
+        if (inList) { html += '</ul>'; inList = false; }
+        html += `<h2 style="color:#0a192f;font-size:1.45rem;font-weight:800;margin:1.7rem 0 0.75rem;border-bottom:1px solid #e2e8f0;padding-bottom:0.4rem;">${formatInlineMd(line.slice(3))}</h2>`;
+      } else if (line.startsWith('&gt; ')) {
+        if (inList) { html += '</ul>'; inList = false; }
+        html += `<blockquote style="border-left:4px solid #0ea5e9;background:#f0f9ff;color:#0c4a6e;padding:0.9rem 1.2rem;border-radius:0 8px 8px 0;margin:1.1rem 0;font-weight:500;">${formatInlineMd(line.slice(5))}</blockquote>`;
+      } else if (line.startsWith('- ') || line.startsWith('* ')) {
+        if (!inList) { html += '<ul style="margin:0.8rem 0 1.2rem 1.4rem;color:#334155;line-height:1.7;">'; inList = true; }
+        html += `<li style="margin-bottom:0.4rem;">${formatInlineMd(line.slice(2))}</li>`;
+      } else {
+        if (inList) { html += '</ul>'; inList = false; }
+        html += `<p style="color:#334155;line-height:1.75;margin-bottom:1rem;font-size:1rem;">${formatInlineMd(line)}</p>`;
+      }
+    }
+    if (inList) html += '</ul>';
+    return html;
+  }
+
+  function formatInlineMd(txt) {
+    return txt
+      .replace(/\*\*(.*?)\*\*/g, '<strong style="color:#0f172a;">$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      .replace(/\[(.*?)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:#0284c7;font-weight:700;text-decoration:underline;">$1</a>');
+  }
+
+  function ensureBlogReaderModal() {
+    let modal = document.getElementById('blogArticleModal');
+    if (modal) return modal;
+
+    modal = document.createElement('div');
+    modal.id = 'blogArticleModal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(4,8,20,0.82);backdrop-filter:blur(6px);z-index:9999;align-items:center;justify-content:center;padding:1.25rem;';
+    modal.innerHTML = `
+      <div style="background:#ffffff;border-radius:16px;width:100%;max-width:820px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,0.45);border:1px solid #e2e8f0;">
+        <div style="padding:1rem 1.5rem;background:#0a192f;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+          <span id="blogModalMeta" style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#38bdf8;">Article</span>
+          <button type="button" onclick="window.closeBlogArticleModal()" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:#fff;border-radius:8px;padding:0.4rem 0.85rem;font-weight:700;cursor:pointer;">✕ Close</button>
+        </div>
+        <div id="blogModalBody" style="padding:2rem 2rem 2.25rem;overflow-y:auto;color:#1e293b;"></div>
+      </div>
+    `;
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) window.closeBlogArticleModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.style.display === 'flex') window.closeBlogArticleModal();
+    });
+    document.body.appendChild(modal);
+    return modal;
+  }
+
+  window.openBlogArticleModal = function(articleId) {
+    try {
+      const stored = localStorage.getItem('digiSuruBlogs');
+      if (!stored) return;
+      const blogs = JSON.parse(stored);
+      const b = Array.isArray(blogs) ? blogs.find(item => item.id === articleId) : null;
+      if (!b) return;
+
+      const catMap = {
+        'seo': 'SEO',
+        'google-ads': 'Google Ads',
+        'social': 'Social Media',
+        'cro': 'Website Growth',
+        'lead-gen': 'Lead Generation',
+        'content': 'Content Marketing'
+      };
+      const catLabel = catMap[b.category] || b.category || 'Growth';
+      const modal = ensureBlogReaderModal();
+
+      document.getElementById('blogModalMeta').textContent = `${catLabel} • ${b.readTime || '6 min read'}`;
+      document.getElementById('blogModalBody').innerHTML = `
+        <h1 style="font-size:1.85rem;color:#0a192f;font-weight:800;line-height:1.28;margin:0 0 0.75rem;">${escapeBlogHtml(b.title)}</h1>
+        <div style="font-size:0.85rem;color:#64748b;padding-bottom:1rem;border-bottom:1px solid #e2e8f0;margin-bottom:1.35rem;font-weight:600;">
+          ${escapeBlogHtml(b.author || 'By Digi Suru Strategist')} • ${escapeBlogHtml(b.date || 'Recent')}
+        </div>
+        ${b.excerpt ? `<p style="font-size:1.05rem;font-weight:600;color:#0f172a;background:#f8fafc;border-left:4px solid #0ea5e9;padding:0.95rem 1.2rem;border-radius:0 8px 8px 0;margin-bottom:1.5rem;line-height:1.6;">${escapeBlogHtml(b.excerpt)}</p>` : ''}
+        <div>${renderBlogMarkdown(b.content || '')}</div>
+        <div style="margin-top:2rem;padding-top:1.25rem;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+          <a href="contact.html" class="btn btn-primary btn-sm">Get a Free Strategy Call →</a>
+          <button type="button" onclick="window.closeBlogArticleModal()" class="btn btn-outline-dark btn-sm" style="border:1px solid #cbd5e1;color:#334155;">Back to All Articles</button>
+        </div>
+      `;
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    } catch (err) {
+      console.error('Error opening article modal:', err);
+    }
+  };
+
+  window.closeBlogArticleModal = function() {
+    const modal = document.getElementById('blogArticleModal');
+    if (modal) modal.style.display = 'none';
+    document.body.style.overflow = '';
+  };
+
   function renderDynamicBlogs() {
     try {
       const stored = localStorage.getItem('digiSuruBlogs');
@@ -148,6 +272,10 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             try { localStorage.setItem('digiSuruBlogs', JSON.stringify(blogs)); } catch(e){}
           }
+
+          const publishedBlogs = blogs.filter(b => b.status !== 'draft');
+          if (publishedBlogs.length === 0) return;
+
           const catMap = {
             'seo': 'SEO',
             'google-ads': 'Google Ads',
@@ -157,23 +285,50 @@ document.addEventListener('DOMContentLoaded', () => {
             'content': 'Content Marketing'
           };
 
-          blogGrid.innerHTML = blogs.map((b) => {
+          blogGrid.innerHTML = publishedBlogs.map((b) => {
             const catLabel = catMap[b.category] || b.category || 'Growth';
-            const linkUrl = b.linkUrl || 'services.html';
-            const linkText = b.linkText || 'Read Strategy Guide →';
+            const linkUrl = b.linkUrl || '#read-article';
+            const linkText = escapeBlogHtml(b.linkText || 'Read Strategy Guide →');
+            const isReaderModal = linkUrl === '#read-article' || linkUrl === '#read';
+
+            if (b.id === 'blog_guide_dm' || linkUrl === 'digital-marketing-guide.html') {
+              return `
+                <article class="blog-card" data-category="${escapeBlogHtml(b.category || 'content')}" style="display: flex; flex-direction: column; grid-column: 1 / -1; border: 2px solid var(--cyan-500); background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(240,249,255,0.98)); position: relative; box-shadow: 0 10px 25px -5px rgba(14,165,233,0.15);">
+                  <div style="position: absolute; top: -12px; right: 24px; background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 14px; border-radius: 9999px; box-shadow: 0 4px 10px rgba(2,132,199,0.3);">Featured Master Guide</div>
+                  <div class="blog-card-meta">
+                    <span class="blog-category-tag" style="background: rgba(14,165,233,0.15); color: #0284c7; font-weight: 700;">Complete Guide</span>
+                    <span>• ${escapeBlogHtml(b.readTime || '12 min read')}</span>
+                    <span>• ${escapeBlogHtml(b.date || 'November 2026')}</span>
+                    <span style="color: #10b981; font-weight: 700;">★ 13 Core Chapters</span>
+                  </div>
+                  <h2 style="font-size: 1.45rem; font-weight: 800; color: var(--navy-900); margin: 0.5rem 0 0.8rem; line-height: 1.35;">
+                    <a href="digital-marketing-guide.html" style="color: inherit; text-decoration: none;">${escapeBlogHtml(b.title)}</a>
+                  </h2>
+                  <p style="color: var(--text-dark-muted); font-size: 0.96rem; line-height: 1.6; margin-bottom: 1.2rem;">${escapeBlogHtml(b.excerpt || '')}</p>
+                  <div style="font-size:0.84rem; color:var(--text-dark); font-weight:700; margin-top:auto; padding-top:1rem; border-top:1px solid rgba(14,165,233,0.2); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+                    <span>${escapeBlogHtml(b.author || 'By Digi Suru Editorial & Strategy Team')}</span>
+                    <a href="digital-marketing-guide.html" style="color:var(--cyan-600); font-weight:800; text-decoration:none;">${linkText}</a>
+                  </div>
+                </article>
+              `;
+            }
+
+            const actionControl = isReaderModal
+              ? `<button type="button" onclick="window.openBlogArticleModal('${escapeBlogHtml(b.id)}')" style="background:none;border:none;padding:0;color:var(--cyan-600);font-weight:800;font-size:0.84rem;cursor:pointer;font-family:inherit;">${linkText}</button>`
+              : `<a href="${escapeBlogHtml(linkUrl)}" style="color:var(--cyan-600); font-weight:800; text-decoration:none;">${linkText}</a>`;
 
             return `
-              <article class="blog-card" data-category="${b.category || 'all'}" style="display: flex; flex-direction: column;">
+              <article class="blog-card" data-category="${escapeBlogHtml(b.category || 'all')}" style="display: flex; flex-direction: column;">
                 <div class="blog-card-meta">
-                  <span class="blog-category-tag">${catLabel}</span>
-                  <span>• ${b.readTime || '6 min read'}</span>
-                  <span>• ${b.date || 'Recent'}</span>
+                  <span class="blog-category-tag">${escapeBlogHtml(catLabel)}</span>
+                  <span>• ${escapeBlogHtml(b.readTime || '6 min read')}</span>
+                  <span>• ${escapeBlogHtml(b.date || 'Recent')}</span>
                 </div>
-                <h3>${b.title}</h3>
-                <p>${b.excerpt || ''}</p>
-                <div style="font-size:0.84rem; color:var(--text-dark); font-weight:700; margin-top:auto; padding-top:1rem; border-top:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center;">
-                  <span>${b.author || 'By Digi Suru Strategist'}</span>
-                  <a href="${linkUrl}" style="color:var(--cyan-600); font-weight:800; text-decoration:none;">${linkText}</a>
+                <h3>${isReaderModal ? `<a href="#read-article" onclick="event.preventDefault();window.openBlogArticleModal('${escapeBlogHtml(b.id)}')" style="color:inherit;text-decoration:none;">${escapeBlogHtml(b.title)}</a>` : escapeBlogHtml(b.title)}</h3>
+                <p>${escapeBlogHtml(b.excerpt || '')}</p>
+                <div style="font-size:0.84rem; color:var(--text-dark); font-weight:700; margin-top:auto; padding-top:1rem; border-top:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                  <span>${escapeBlogHtml(b.author || 'By Digi Suru Strategist')}</span>
+                  ${actionControl}
                 </div>
               </article>
             `;
